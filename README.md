@@ -174,6 +174,15 @@ Doston ke laptop par alag seed chalao, best result baanto.
   basin** mila, dono proof PASS, 72 par phir errors=1. **72 abhi bhi
   nahi mila** — paanch basin, ek hi deewaar.
   Report: `results/n17_record_attack_round4_2026-12-27.md`.
+- Paanchva round (usi din, ~70 minute): tareeka badla — shaped-fitness
+  annealing (errors ke saath pair-inversion gradient, ghumta subset,
+  exact recheck), paanch basin ka crossover, aur CP-SAT
+  minimize-objective (window late/mid/early ghumaya). Kul ~1.30 arab
+  heuristic evals + ~21.6 lakh exact checks + CP-SAT 1169s.
+  **72 abhi bhi nahi mila**, best errors=1 hi hai. Mid window me
+  CEGIS input badhne se subset-optimal candidate ke exact errors
+  102808 → 7680 gire — lambi CEGIS-minimize daud agla kadam ho sakta
+  hai. Report: `results/n17_record_attack_round5_2026-12-27.md`.
 - V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
   errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
   long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur
@@ -193,6 +202,8 @@ beam_repair.c   2-4 coordinated badlav ki beam khoj (exact judge)
 sat_repair.py   Z3 solver se errors=1 formula ki repair (CEGIS)
 cpsat_repair.py CP-SAT solver se wahi repair, tez encoding (CEGIS)
 crossover_search.py dono errors=1 basin ko mila kar khoj
+round5_search.c shaped-fitness annealing + 5-basin crossover (exact recheck)
+cpsat_minimize.py CP-SAT minimize-violations repair, window ghuma kar
 proof.py        alag se pakka proof check
 cli.py          chalane wale command
 test_machine.py unit tests
