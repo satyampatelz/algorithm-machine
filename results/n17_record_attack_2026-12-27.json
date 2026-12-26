@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-27",
+  "n": 17,
+  "target": "correct 70-comparator sorting network (world best known 71)",
+  "found_correct_72": false,
+  "smallest_correct_size": 73,
+  "best_size72_errors": 1,
+  "best_size71_errors": null,
+  "best_size70_errors": null,
+  "note_71_70": "71/70 not attacked directly this run because correct 72 was not reached; earlier best size70 near-miss errors=81 (2026-12-25) unchanged.",
+  "seed_source": "own construction only (Batcher-derived shrink walks and their errors=1 near-misses; no published network)",
+  "heuristic_evals": 24028004,
+  "methods": [
+    {
+      "name": "fresh-basin shrink seed303 (3 workers,240s)",
+      "evals": 8693591,
+      "seconds": 244,
+      "smallest_correct": 74,
+      "best_size72_errors": 33
+    },
+    {
+      "name": "fresh-basin shrink seed404 (2 workers,240s)",
+      "evals": 7343654,
+      "seconds": 241,
+      "smallest_correct": 75,
+      "best_size72_errors": 51
+    },
+    {
+      "name": "fresh-basin shrink seed505 (3 workers,240s)",
+      "evals": 7860799,
+      "seconds": 245,
+      "smallest_correct": 74,
+      "best_size72_errors": 9
+    },
+    {
+      "name": "crossover/mixing two errors=1 basins (crossover_search.py seed11,200s)",
+      "evals": 129960,
+      "seconds": 200,
+      "best_size72_errors": 1
+    },
+    {
+      "name": "Z3 CEGIS repair old basin max_changes=6 small-inputs",
+      "seconds": 130,
+      "status": "timeout; model building dominates (92-input model >90s to build); 8-input candidate exact errors=18283, iter2 timeout. No conclusion."
+    },
+    {
+      "name": "CP-SAT CEGIS repair old basin max_changes=6 workers=4",
+      "seconds": 391,
+      "status": "iter1 candidate errors=5876, iter2 errors=888, iter3 OOM-killed at 156 test inputs. No infeasibility proof, no correct 72."
+    },
+    {
+      "name": "CP-SAT CEGIS repair fresh202 basin mutable_from=36 max_changes=8 workers=2",
+      "seconds": 304,
+      "status": "candidate exact errors 13692 -> 72 -> solver timeout at 156 inputs. No conclusion.",
+      "file": "results/n17_cpsat_repair_fresh202_mf36_chg8.json"
+    }
+  ],
+  "methods_dropped": [
+    "Z3 encoding as written: model building too slow at useful input counts; CP-SAT linear encoding is strictly better here",
+    "CP-SAT with 4 workers at 156 inputs: OOM-killed; use <=2 workers or mutable-from window",
+    "CEGIS with only ~92 structured inputs: candidates sort the subset but exact errors are thousands; needs many more random inputs up front (--extra-random-inputs added) or an objective that keeps candidates close to base"
+  ],
+  "assessment": "73->72 barrier stands. Solver repair is built and validated (max_changes=0 correctly INFEASIBLE) but CEGIS input set is too weak and each iteration is minutes; next solver run should start with several hundred random inputs, mutable-from window, 2 workers, and longer budget. Fresh shrink seeds 303/404/505 reached correct 74/75/74, no new 73 basin.",
+  "resume": "./.venv-sat/bin/python cpsat_repair.py --basin old_basin_seed7 --max-changes 8 --mutable-from 36 --extra-random-inputs 300 --seconds 1800 --workers 2 ; or python3 cli.py shrink --n 17 --seconds 1800 --seed <new> --target 72"
+}
