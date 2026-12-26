@@ -1,0 +1,130 @@
+{
+  "n": 17,
+  "target": 72,
+  "seed": 606,
+  "workers": 2,
+  "seconds": 1203.0,
+  "total_evals": 21930304,
+  "smallest_correct_size": 74,
+  "best_near_miss_errors": 4,
+  "correct_file": "/home/hatch/workspace/algorithm-machine/results/n17_correct_size74_seed606_fresh606.json",
+  "near_miss_file": "/home/hatch/workspace/algorithm-machine/results/n17_size72_seed606_errors4_fresh606.json",
+  "rounds": [
+    {
+      "round": 1,
+      "seconds": 300.0,
+      "workers": [
+        {
+          "seed": 161512765,
+          "shrunk_size": 74,
+          "correct_size": 74,
+          "target_errors": 73,
+          "evals": 3454450,
+          "progress": [
+            "SHRINK seed=161512765 t=13.2 size=78",
+            "SHRINK seed=161512765 t=13.2 size=77",
+            "SHRINK seed=161512765 t=128.9 size=76",
+            "SHRINK seed=161512765 t=129.0 size=75",
+            "SHRINK seed=161512765 t=129.0 size=74"
+          ]
+        },
+        {
+          "seed": 161504846,
+          "shrunk_size": 79,
+          "correct_size": 79,
+          "target_errors": 337,
+          "evals": 1886707,
+          "progress": []
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "seconds": 300.0,
+      "workers": [
+        {
+          "seed": 262407873,
+          "shrunk_size": 74,
+          "correct_size": 74,
+          "target_errors": 73,
+          "evals": 2367609,
+          "progress": []
+        },
+        {
+          "seed": 262415792,
+          "shrunk_size": 74,
+          "correct_size": 74,
+          "target_errors": 73,
+          "evals": 2429924,
+          "progress": []
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "seconds": 300.0,
+      "workers": [
+        {
+          "seed": 363310900,
+          "shrunk_size": 74,
+          "correct_size": 74,
+          "target_errors": 4,
+          "evals": 2454783,
+          "progress": []
+        },
+        {
+          "seed": 363318819,
+          "shrunk_size": 74,
+          "correct_size": 74,
+          "target_errors": 73,
+          "evals": 2236456,
+          "progress": []
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "seconds": 300.0,
+      "workers": [
+        {
+          "seed": 464213927,
+          "shrunk_size": 74,
+          "correct_size": 74,
+          "target_errors": 73,
+          "evals": 2225106,
+          "progress": []
+        },
+        {
+          "seed": 464221846,
+          "shrunk_size": 74,
+          "correct_size": 74,
+          "target_errors": 73,
+          "evals": 2285645,
+          "progress": []
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "seconds": 137.5,
+      "workers": [
+        {
+          "seed": 565116954,
+          "shrunk_size": 74,
+          "correct_size": 74,
+          "target_errors": 73,
+          "evals": 1317857,
+          "progress": []
+        },
+        {
+          "seed": 565124873,
+          "shrunk_size": 74,
+          "correct_size": 74,
+          "target_errors": 73,
+          "evals": 1271767,
+          "progress": []
+        }
+      ]
+    }
+  ]
+}
