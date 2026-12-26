@@ -143,6 +143,14 @@ Doston ke laptop par alag seed chalao, best result baanto.
   atka. Yahi ab sabse badi rukawat hai: ek hi basin me phasna.
   Agla kadam diversity (fresh Batcher rounds / alag basin) ya
   2-comparator coordinated change / SAT repair hai.
+- 2026-12-27 ko wahi agla kadam chalaya: beam repair se errors=1 wale
+  72 formula ke aas-paas 4 coordinated badlav tak khoja, aur fresh
+  seed 101/202 se alag basin me shrink kiya (seed 202 se dusra alag
+  sahi 73 formula mila, proof PASS). Kul ~3.49 crore formula, ~16
+  minute — **72 abhi bhi nahi mila**, sabse achha 72 formula errors=1
+  par hai. Report: `results/n17_size72_repair_2026-12-27.md`.
+  72 impossible hai ye claim nahi hai; aage SAT/solver repair ya
+  bahut chaudi beam lagegi.
 - V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
   errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
   long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur
@@ -157,6 +165,8 @@ judge.py        formula check karke score deta hai
 formula.py      formula banana, badalna, Batcher seed
 search.py       shrink walk + diverse annealing + crossover rounds
 fast_search.c   tez khoj wala C program (apne aap compile hota hai)
+repair_search.c errors=1 wale 72 formula par annealing repair
+beam_repair.c   2-4 coordinated badlav ki beam khoj (exact judge)
 proof.py        alag se pakka proof check
 cli.py          chalane wale command
 test_machine.py unit tests
