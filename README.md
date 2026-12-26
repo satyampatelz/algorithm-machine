@@ -1,0 +1,164 @@
+# Algorithm-Discovery Machine — V2
+
+Bro, ye wo machine hai jo khud formula khojti hai.
+
+## Target kya hai?
+
+**17 number ko 70 step me sort karne wala formula khojna.**
+Duniya ka best abhi **71 step** ka hai. 70 mil gaya toh world record.
+
+Training ke liye chhote target bhi hain:
+
+| Problem | Target | Duniya ka best |
+|---|---|---|
+| 8 number sort | 19 step | 19 (known best) |
+| 14 number sort | 51 step | 51 (known best) |
+| **17 number sort** | **70 step** | **71 — yahi record todna hai** |
+
+## Formula matlab kya?
+
+Ek formula = steps ki list. Har step me do jagah ke number compare
+karo, bada pehle hai toh badal do. Example (4 number, 5 step):
+
+```text
+1-2, 3-4, 1-3, 2-4, 2-3
+```
+
+Machine aisi sabse chhoti list khojti hai jo har number ko sort kar de.
+
+## Machine kaise kaam karti hai?
+
+1. **Judge** (`judge.py`) — har formula ko check karke batata hai kitni
+   galti hai. Saare 0/1 case check hote hain (0-1 principle), isliye
+   galti 0 matlab formula pakka sahi hai.
+2. **Khoj** (`search.py` + `fast_search.c`) — V2 me khoj aisi hai:
+   - **Shrink walk**: sahi (correct) bade formula ko ek-ek step kam
+     karne ki koshish — pehle sabse kam nuksan wala step hata kar
+     repair karo, phir deletion-potential (kaun sa step hatane ke
+     sabse paas hai) ke hisaab se sahi formulaon ke beech ghumo.
+   - **Diverse annealing**: 4 worker alag-alag jagah se shuru karte
+     hain (random, seed, seed ka mirror, shrunk seed). Annealing matlab
+     chhota badlav karo, behtar rakho, kabhi-kabhi thoda bura bhi
+     accept karo taaki atak na jao.
+   - **Crossover rounds**: pehle round ke best formula mila kar dusra
+     round chalata hai.
+   - **Polish**: har worker ke aakhir me har single step badal kar aur
+     har jodi swap karke exhaustive check — near-miss par ye random
+     khoj se zyada taqatwar hai.
+   - **Speed**: checkpoint wala incremental judge — ek step badla toh
+     sirf uske baad wala hissa dobara check hota hai, pura formula nahi.
+3. **Speed** (`fast_search.c`) — khoj wala hissa C me hai, 4 worker
+   ek saath chalte hain. C compiler na ho toh Python wala slow version
+   apne aap chal jata hai.
+4. **Proof** (`proof.py`) — final formula ko alag tareeke se, ek-ek
+   case karke, dobara check karta hai. Judge se alag code hai, taaki
+   ek ki galti dusra pakad le.
+
+## Kaise chalaye? (isi folder me reh kar)
+
+Pehle check karo sab sahi hai:
+
+```bash
+python3 cli.py bench
+python3 -m unittest test_machine -v
+```
+
+Training target — machine khud 8 number ka 19-step formula khoje
+(`--scratch` matlab Batcher wala taiyaar formula nahi milega,
+bubble sort se shuru karke khud khojna padega):
+
+```bash
+python3 cli.py search --n 8 --size 19 --seconds 30 --seed 1 --scratch
+```
+
+Benchmark target — 14 number, 51 step:
+
+```bash
+python3 cli.py search --n 14 --size 51 --seconds 120 --seed 1
+```
+
+Asli record target — 17 number, 70 step (zyada time do, raat bhar bhi
+chala sakte ho):
+
+```bash
+python3 cli.py search --n 17 --size 70 --seconds 3600 --seed 1
+
+Shrink par lambi khoj (sahi formula ko chhota karte jao, round-round
+best correct se aage; smallest correct network save hota hai):
+
+```bash
+python3 cli.py shrink --n 17 --seconds 2160 --round-seconds 240 --seed 7
+```
+```
+
+Pichhle best result se aage badho (resume) — lambi khoj ke liye:
+
+```bash
+python3 cli.py search --n 17 --size 70 --seconds 3600 --seed 2 \
+    --seed-file results/n17_size70_seed1_errors42_v2.json --tag v2
+```
+
+Dhyaan do: agar kabhi koi published (kisi aur ka chhapa hua) formula
+seed ke roop me use karo, toh use **published-seed** bolna hai —
+machine ne khoja, ye claim nahi kar sakte. Result file me
+`seed_source` field me ye likha aata hai.
+
+Result check karo (proof):
+
+```bash
+python3 cli.py verify results/n17_size70_seed1_errors0.json
+```
+
+## Output ka matlab
+
+```text
+[seed] Batcher n=17: 85 comparators, pruned to 79, errors=0
+[evolution] best errors=1234 after 5000 evals
+[annealing] C accelerator, 4 workers, 55.0s
+[result] n=17 size=70 errors=42 evals=1234567 seconds=60.1 -> results/...
+```
+
+- **errors** = kitni jagah output abhi bhi unsorted hai.
+  `errors=0` matlab formula sahi hai.
+- **evals** = machine ne kitne formula try kiye.
+- Result `results/` folder me JSON file me save hota hai — formula
+  1-based number me likha hota hai (jagah 1 se 17 tak).
+
+Seed badal kar chalane se khoj dusri jagah se shuru hoti hai.
+Doston ke laptop par alag seed chalao, best result baanto.
+
+## Sach wali baat (honest limits)
+
+- **Record tabhi mana jayega jab n=17, size=70, errors=0 aaye AUR
+  `verify` PASS bole.** Usse pehle koi record claim nahi hai.
+- 70-step formula hai bhi ya nahi, ye kisi ko nahi pata. Ho sakta hai
+  71 hi sabse kam ho.
+- V2 bhi sirf sorting network khojta hai. Dusre problem (calculation,
+  circuit) baad me aayenge.
+- Shrink walk Batcher seed (79 step) ko sahi rehte hue pehle 74,
+  phir 36-minute lambi khoj (2026-12-25, seed 7, 12 round, 48
+  worker-seed, 8.5 crore evals) me **73 step** tak le gaya, proof
+  PASS (`results/n17_correct_size73_seed7_shrinklong.json`).
+  Lekin 73 se 72 nahi hua — round 3 se 12 tak har worker 73 par
+  atka. Yahi ab sabse badi rukawat hai: ek hi basin me phasna.
+  Agla kadam diversity (fresh Batcher rounds / alag basin) ya
+  2-comparator coordinated change / SAT repair hai.
+- V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
+  errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
+  long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur
+  zyada samajhdar hai, lekin record abhi door hai — errors 0 chahiye.
+- Khoj me time lagta hai. 1 minute me record nahi tootega — ghanton
+  chalana pad sakta hai, aur phir bhi guarantee nahi hai.
+
+## Files
+
+```text
+judge.py        formula check karke score deta hai
+formula.py      formula banana, badalna, Batcher seed
+search.py       shrink walk + diverse annealing + crossover rounds
+fast_search.c   tez khoj wala C program (apne aap compile hota hai)
+proof.py        alag se pakka proof check
+cli.py          chalane wale command
+test_machine.py unit tests
+results/        khoje hue formula (JSON)
+```

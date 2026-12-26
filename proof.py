@@ -1,0 +1,44 @@
+"""Proof: independent exhaustive verification of a saved network.
+
+This deliberately does NOT use the judge's bit-parallel fast path.
+It simulates the network plainly, one binary input at a time, over
+all 2**n binary inputs (0-1 principle). If every input comes out
+sorted, the network is proven correct for all inputs.
+"""
+
+import itertools
+import json
+
+
+def verify_network(network, n):
+    """Return (passed, failing_input, failing_output).
+
+    network is 0-based [(i, j), ...]. failing_* are lists of 0/1,
+    or None when the network passes.
+    """
+    for bits in itertools.product([0, 1], repeat=n):
+        values = list(bits)
+        for i, j in network:
+            if values[i] > values[j]:
+                values[i], values[j] = values[j], values[i]
+        if values != sorted(bits):
+            return False, list(bits), values
+    return True, None, None
+
+
+def verify_file(path):
+    """Verify a results/*.json file. Returns (passed, message)."""
+    with open(path) as f:
+        data = json.load(f)
+    n = int(data["n"])
+    network = [(int(i) - 1, int(j) - 1) for i, j in data["network_1_based"]]
+    passed, bad_in, bad_out = verify_network(network, n)
+    total = 1 << n
+    if passed:
+        msg = (f"PASS: n={n}, size={len(network)}, all {total} binary "
+               f"inputs sort correctly (0-1 principle proof).")
+    else:
+        msg = (f"FAIL: n={n}, size={len(network)}, input "
+               f"{''.join(map(str, bad_in))} gives output "
+               f"{''.join(map(str, bad_out))} which is not sorted.")
+    return passed, msg
