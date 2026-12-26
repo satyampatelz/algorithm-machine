@@ -151,6 +151,14 @@ Doston ke laptop par alag seed chalao, best result baanto.
   par hai. Report: `results/n17_size72_repair_2026-12-27.md`.
   72 impossible hai ye claim nahi hai; aage SAT/solver repair ya
   bahut chaudi beam lagegi.
+- Usi din dusra round: SAT/solver repair banaya (`sat_repair.py` Z3,
+  `cpsat_repair.py` CP-SAT, `.venv-sat` me solver), fresh seed
+  303/404/505 shrink (sahi 74/75/74) aur dono basin ka crossover
+  chalaya — kul ~2.4 crore heuristic evals. **72 phir bhi nahi mila**,
+  sabse achha 72 errors=1 hi hai. Solver encoding pakki hai lekin
+  CEGIS input set kamzor padta hai; agli baar sainkadon random input
+  ke saath lambi budget lagegi.
+  Report: `results/n17_record_attack_2026-12-27.md`.
 - V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
   errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
   long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur
@@ -167,6 +175,9 @@ search.py       shrink walk + diverse annealing + crossover rounds
 fast_search.c   tez khoj wala C program (apne aap compile hota hai)
 repair_search.c errors=1 wale 72 formula par annealing repair
 beam_repair.c   2-4 coordinated badlav ki beam khoj (exact judge)
+sat_repair.py   Z3 solver se errors=1 formula ki repair (CEGIS)
+cpsat_repair.py CP-SAT solver se wahi repair, tez encoding (CEGIS)
+crossover_search.py dono errors=1 basin ko mila kar khoj
 proof.py        alag se pakka proof check
 cli.py          chalane wale command
 test_machine.py unit tests
