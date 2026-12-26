@@ -159,6 +159,12 @@ Doston ke laptop par alag seed chalao, best result baanto.
   CEGIS input set kamzor padta hai; agli baar sainkadon random input
   ke saath lambi budget lagegi.
   Report: `results/n17_record_attack_2026-12-27.md`.
+- Teesra round (usi din, ~60 minute): CP-SAT 300 extra input ke saath
+  dono basin par — purana basin timeout (koi candidate nahi), naya
+  basin errors 13692 → 304 ke baad OOM kill. Fresh seed 606/707 shrink
+  (~4.94 crore evals) se **teesra alag sahi 73 formula** mila (seed
+  707, proof PASS) aur 72 par phir errors=1. **72 abhi bhi nahi mila.**
+  Report: `results/n17_record_attack_round3_2026-12-27.md`.
 - V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
   errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
   long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur
