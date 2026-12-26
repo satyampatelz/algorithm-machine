@@ -29,6 +29,7 @@ Needs ortools (see .venv-sat). Example:
 
 import argparse
 import json
+import os
 import random
 import time
 
@@ -38,7 +39,8 @@ from judge import error_count
 from sat_repair import N, failing_inputs, initial_inputs, load_base
 
 
-def build_and_solve(base, inputs, max_changes, seconds, workers, mutable_from=0):
+def build_and_solve(base, inputs, max_changes, seconds, workers,
+                    mutable_from=0, max_memory_mb=0):
     size = len(base)
     model = cp_model.CpModel()
     L = [[model.NewBoolVar(f"L_{p}_{w}") for w in range(N)]
@@ -97,6 +99,10 @@ def build_and_solve(base, inputs, max_changes, seconds, workers, mutable_from=0)
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = seconds
     solver.parameters.num_search_workers = workers
+    if max_memory_mb:
+        # Round-3 lesson: an uncapped model OOM-killed the process and
+        # the candidate was lost. Cap solver memory instead.
+        solver.parameters.max_memory_in_mb = max_memory_mb
     status = solver.Solve(model)
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         return status, None
@@ -124,11 +130,30 @@ def main():
                     help="add this many random half-ones test inputs")
     ap.add_argument("--mutable-from", type=int, default=0,
                     help="only positions >= this may change (smaller model)")
+    ap.add_argument("--base-file", default=None,
+                    help="results/*.json with network_1_based to repair "
+                         "(overrides --basin; e.g. a fresh-basin net72)")
+    ap.add_argument("--max-inputs", type=int, default=300,
+                    help="cap on CEGIS test-input set size (memory guard)")
+    ap.add_argument("--max-memory-mb", type=int, default=2048,
+                    help="CP-SAT solver memory cap in MB (0 = uncapped)")
+    ap.add_argument("--iter-seconds", type=float, default=0,
+                    help="per-iteration solver cap (0 = whole budget)")
+    ap.add_argument("--counterexamples", type=int, default=16,
+                    help="counterexamples added per iteration")
     args = ap.parse_args()
 
     rng = random.Random(args.seed)
-    base = load_base(args.basin)
-    print(f"base basin={args.basin} size={len(base)} "
+    if args.base_file:
+        with open(args.base_file) as f:
+            net = json.load(f)["network_1_based"]
+        base = [(int(i) - 1, int(j) - 1) for i, j in net]
+        basin_label = os.path.splitext(
+            os.path.basename(args.base_file))[0]
+    else:
+        base = load_base(args.basin)
+        basin_label = args.basin
+    print(f"base basin={basin_label} size={len(base)} "
           f"errors={error_count(base, N)} max_changes={args.max_changes}",
           flush=True)
     inputs = initial_inputs(base, rng)
@@ -144,26 +169,51 @@ def main():
 
     start = time.time()
     iteration = 0
-    result = {"basin": args.basin, "max_changes": args.max_changes,
+    out = args.out or (f"results/n17_cpsat_repair_{basin_label}_"
+                       f"chg{args.max_changes}.json")
+    result = {"basin": basin_label, "base_file": args.base_file,
+              "max_changes": args.max_changes,
               "mutable_from": args.mutable_from,
-              "seed_source": "own construction (errors=1 net72 from "
+              "extra_random_inputs": args.extra_random_inputs,
+              "max_inputs": args.max_inputs,
+              "max_memory_mb": args.max_memory_mb,
+              "seed_source": "own construction (near-miss net72 from "
                              "shrink walk; no published network)",
-              "status": "unknown", "iterations": 0,
+              "status": "running", "iterations": 0, "history": [],
               "best_candidate_errors": error_count(base, N),
               "best_candidate_changes": 0,
               "candidate_1_based": [[i + 1, j + 1] for i, j in base]}
+
+    def save():
+        # Per-iteration save (round-3 lesson): a timeout/OOM later must
+        # not lose the best candidate found so far.
+        result["seconds"] = round(time.time() - start, 1)
+        tmp = out + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(result, f, indent=2)
+        os.replace(tmp, out)
+
+    save()
     while time.time() - start < args.seconds:
         iteration += 1
         remaining = args.seconds - (time.time() - start)
+        if args.iter_seconds:
+            remaining = min(remaining, args.iter_seconds)
         t0 = time.time()
         status, candidate = build_and_solve(
             base, inputs, args.max_changes, remaining, args.workers,
-            mutable_from=args.mutable_from)
+            mutable_from=args.mutable_from,
+            max_memory_mb=args.max_memory_mb)
         print(f"[iter {iteration}] inputs={len(inputs)} "
               f"status={status} wall={time.time()-t0:.1f}s "
               f"elapsed={time.time()-start:.0f}s", flush=True)
         result["iterations"] = iteration
         result["test_inputs"] = len(inputs)
+        result["history"].append(
+            {"iteration": iteration, "inputs": len(inputs),
+             "status": int(status),
+             "wall_seconds": round(time.time() - t0, 1)})
+        save()
         if status == cp_model.INFEASIBLE:
             result["status"] = "infeasible_within_max_changes"
             print(f"INFEASIBLE: no network within {args.max_changes} "
@@ -183,13 +233,23 @@ def main():
             result["best_candidate_changes"] = changes
             result["candidate_1_based"] = [[i + 1, j + 1]
                                            for i, j in candidate]
+        result["history"][-1]["candidate_changes"] = changes
+        result["history"][-1]["candidate_exact_errors"] = errors
+        save()
         if errors == 0:
             result["status"] = "found_correct"
             print("FOUND correct network (exact judge errors=0). "
                   "Verify independently with proof.py before claiming.")
             break
-        bad = failing_inputs(candidate, cap=32, rng=rng)
+        bad = failing_inputs(candidate, cap=args.counterexamples, rng=rng)
         new = [b for b in bad if b not in inputs]
+        room = args.max_inputs - len(inputs)
+        if room <= 0:
+            result["status"] = "input_cap_reached"
+            print(f"Test-input cap {args.max_inputs} reached; stopping "
+                  "before the model grows into OOM territory.")
+            break
+        new = new[:room]
         if not new:
             result["status"] = "stuck_no_new_counterexample"
             break
@@ -198,11 +258,7 @@ def main():
     else:
         result["status"] = "time_budget_exhausted"
 
-    result["seconds"] = round(time.time() - start, 1)
-    out = args.out or (f"results/n17_cpsat_repair_{args.basin}_"
-                       f"chg{args.max_changes}.json")
-    with open(out, "w") as f:
-        json.dump(result, f, indent=2)
+    save()
     print(f"status={result['status']} seconds={result['seconds']} -> {out}")
 
 

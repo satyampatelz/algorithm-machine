@@ -165,6 +165,15 @@ Doston ke laptop par alag seed chalao, best result baanto.
   (~4.94 crore evals) se **teesra alag sahi 73 formula** mila (seed
   707, proof PASS) aur 72 par phir errors=1. **72 abhi bhi nahi mila.**
   Report: `results/n17_record_attack_round3_2026-12-27.md`.
+- Chautha round (usi din, ~60 minute): CP-SAT chhota model (100 extra
+  input, per-iteration save + memory cap joda) seed707/202 basin par —
+  OOM nahi hua lekin candidate errors hazaaron me atke (best 1852),
+  dono timeout. Beam level-4 tak chaar basin par (~1.74 crore evals),
+  sab errors=1 (seed606 errors=4) par hi ruke. Fresh seed 808/909
+  shrink (~3.21 crore evals) se **chautha aur paanchva alag sahi 73
+  basin** mila, dono proof PASS, 72 par phir errors=1. **72 abhi bhi
+  nahi mila** — paanch basin, ek hi deewaar.
+  Report: `results/n17_record_attack_round4_2026-12-27.md`.
 - V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
   errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
   long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur

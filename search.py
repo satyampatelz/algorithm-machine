@@ -404,7 +404,9 @@ def run_shrink_session(n, seconds, seed=1, workers=None, target=70,
     mirror) with fresh seeds. The smallest CORRECT network found is
     kept, saved to results/ as JSON, and becomes the next round's
     main start. Also tracks the best target-size near-miss.
-    Returns a summary dict; writes shrink_long_<date>.md/.json.
+    Returns a summary dict; writes
+    shrink_long_<date>_seed<seed>_<tag>.md/.json (seed+tag in the name
+    so parallel/later sessions never overwrite an older summary).
     """
     import datetime
     if workers is None:
@@ -493,11 +495,13 @@ def run_shrink_session(n, seconds, seed=1, workers=None, target=70,
         "rounds": rounds,
     }
     date = datetime.date.today().isoformat()
-    with open(os.path.join(results_dir, f"shrink_long_{date}.json"),
-              "w") as f:
+    # Seed+tag in the filename: the old date-only name let a later
+    # same-day session silently overwrite an earlier summary.
+    stem = f"shrink_long_{date}_seed{seed}_{tag}"
+    summary["summary_file"] = os.path.join(results_dir, stem + ".json")
+    with open(os.path.join(results_dir, stem + ".json"), "w") as f:
         json.dump(summary, f, indent=2)
-    with open(os.path.join(results_dir, f"shrink_long_{date}.md"),
-              "w") as f:
+    with open(os.path.join(results_dir, stem + ".md"), "w") as f:
         f.write(_shrink_summary_md(summary))
     log(f"[shrink] DONE smallest correct={len(best_correct)} "
         f"near-miss errors={summary['best_near_miss_errors']} "
