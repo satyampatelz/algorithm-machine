@@ -1,0 +1,69 @@
+[shrink] start: Batcher-pruned correct size=79 target=70 budget=2160s workers=4
+[shrink r1] seed=101618887 correct_size=75 target_errors=163 evals=2005195
+    SHRINK seed=101618887 t=9.0 size=78
+    SHRINK seed=101618887 t=13.8 size=77
+    SHRINK seed=101618887 t=13.8 size=76
+    SHRINK seed=101618887 t=52.5 size=75
+[shrink] NEW smallest correct: 75 comparators
+[shrink r1] seed=101603049 correct_size=74 target_errors=165 evals=2098380
+    SHRINK seed=101603049 t=4.4 size=78
+    SHRINK seed=101603049 t=21.0 size=77
+    SHRINK seed=101603049 t=21.1 size=76
+    SHRINK seed=101603049 t=21.1 size=75
+    SHRINK seed=101603049 t=52.9 size=74
+[shrink] NEW smallest correct: 74 comparators
+[shrink r1] seed=101626806 correct_size=75 target_errors=195 evals=2461334
+    SHRINK seed=101626806 t=66.6 size=78
+    SHRINK seed=101626806 t=76.9 size=77
+    SHRINK seed=101626806 t=95.7 size=76
+    SHRINK seed=101626806 t=103.2 size=75
+[shrink r1] seed=101610968 correct_size=79 target_errors=1277 evals=1281793
+[shrink r2] seed=202506076 correct_size=73 target_errors=81 evals=1956221
+    SHRINK seed=202506076 t=15.3 size=73
+[shrink] NEW smallest correct: 73 comparators
+[shrink r2] seed=202513995 correct_size=73 target_errors=81 evals=2025519
+    SHRINK seed=202513995 t=23.1 size=73
+[shrink r2] seed=202529833 correct_size=73 target_errors=81 evals=2062327
+    SHRINK seed=202529833 t=26.1 size=73
+[shrink r2] seed=202521914 correct_size=74 target_errors=165 evals=1707107
+[shrink r3] seed=303409103 correct_size=73 target_errors=81 evals=1862211
+[shrink r3] seed=303417022 correct_size=73 target_errors=81 evals=1863305
+[shrink r3] seed=303424941 correct_size=73 target_errors=81 evals=1917083
+[shrink r3] seed=303432860 correct_size=73 target_errors=81 evals=1900354
+[shrink r4] seed=404312130 correct_size=73 target_errors=81 evals=1765938
+[shrink r4] seed=404320049 correct_size=73 target_errors=81 evals=1848814
+[shrink r4] seed=404327968 correct_size=73 target_errors=81 evals=1810835
+[shrink r4] seed=404335887 correct_size=73 target_errors=81 evals=1833872
+[shrink r5] seed=505215157 correct_size=73 target_errors=81 evals=1922864
+[shrink r5] seed=505223076 correct_size=73 target_errors=81 evals=1869380
+[shrink r5] seed=505230995 correct_size=73 target_errors=81 evals=1881711
+[shrink r5] seed=505238914 correct_size=73 target_errors=81 evals=1866590
+[shrink r6] seed=606118184 correct_size=73 target_errors=81 evals=1833307
+[shrink r6] seed=606126103 correct_size=73 target_errors=81 evals=1838525
+[shrink r6] seed=606134022 correct_size=73 target_errors=81 evals=1859294
+[shrink r6] seed=606141941 correct_size=73 target_errors=81 evals=1855292
+[shrink r7] seed=707021211 correct_size=73 target_errors=81 evals=1862553
+[shrink r7] seed=707029130 correct_size=73 target_errors=81 evals=1854535
+[shrink r7] seed=707037049 correct_size=73 target_errors=81 evals=1898377
+[shrink r7] seed=707044968 correct_size=73 target_errors=81 evals=1900011
+[shrink r8] seed=807924238 correct_size=73 target_errors=81 evals=1772804
+[shrink r8] seed=807932157 correct_size=73 target_errors=81 evals=1821284
+[shrink r8] seed=807940076 correct_size=73 target_errors=81 evals=1787429
+[shrink r8] seed=807947995 correct_size=73 target_errors=81 evals=1847062
+[shrink r9] seed=908827265 correct_size=73 target_errors=81 evals=1850666
+[shrink r9] seed=908835184 correct_size=73 target_errors=81 evals=1881243
+[shrink r9] seed=908843103 correct_size=73 target_errors=81 evals=1847845
+[shrink r9] seed=908851022 correct_size=73 target_errors=81 evals=1825236
+[shrink r10] seed=1009730292 correct_size=73 target_errors=81 evals=1863521
+[shrink r10] seed=1009738211 correct_size=73 target_errors=81 evals=1939024
+[shrink r10] seed=1009746130 correct_size=73 target_errors=81 evals=1795353
+[shrink r10] seed=1009754049 correct_size=73 target_errors=81 evals=1830499
+[shrink r11] seed=1110633319 correct_size=73 target_errors=81 evals=1792059
+[shrink r11] seed=1110641238 correct_size=73 target_errors=81 evals=1810253
+[shrink r11] seed=1110649157 correct_size=73 target_errors=81 evals=1858424
+[shrink r11] seed=1110657076 correct_size=73 target_errors=81 evals=1755954
+[shrink r12] seed=1211536346 correct_size=73 target_errors=81 evals=704250
+[shrink r12] seed=1211544265 correct_size=73 target_errors=81 evals=710208
+[shrink r12] seed=1211552184 correct_size=73 target_errors=81 evals=722545
+[shrink r12] seed=1211560103 correct_size=73 target_errors=81 evals=707204
+[shrink] DONE smallest correct=73 near-miss errors=81 evals=84965590 seconds=2165
