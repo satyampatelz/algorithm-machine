@@ -1,0 +1,116 @@
+{
+  "n": 17,
+  "target": 72,
+  "seed": 909,
+  "workers": 2,
+  "seconds": 541.6,
+  "total_evals": 15543311,
+  "smallest_correct_size": 73,
+  "best_near_miss_errors": 1,
+  "correct_file": "/home/hatch/workspace/algorithm-machine/results/n17_correct_size73_seed909_fresh909.json",
+  "near_miss_file": "/home/hatch/workspace/algorithm-machine/results/n17_size72_seed909_errors1_fresh909.json",
+  "rounds": [
+    {
+      "round": 1,
+      "seconds": 180.0,
+      "workers": [
+        {
+          "seed": 191813674,
+          "shrunk_size": 73,
+          "correct_size": 73,
+          "target_errors": 1,
+          "evals": 1787006,
+          "progress": [
+            "SHRINK seed=191813674 t=24.9 size=78",
+            "SHRINK seed=191813674 t=24.9 size=77",
+            "SHRINK seed=191813674 t=24.9 size=76",
+            "SHRINK seed=191813674 t=24.9 size=75",
+            "SHRINK seed=191813674 t=28.4 size=74",
+            "SHRINK seed=191813674 t=28.4 size=73"
+          ]
+        },
+        {
+          "seed": 191805755,
+          "shrunk_size": 74,
+          "correct_size": 74,
+          "target_errors": 9,
+          "evals": 1761018,
+          "progress": [
+            "SHRINK seed=191805755 t=64.5 size=78",
+            "SHRINK seed=191805755 t=64.5 size=77",
+            "SHRINK seed=191805755 t=64.5 size=76",
+            "SHRINK seed=191805755 t=64.5 size=75",
+            "SHRINK seed=191805755 t=91.2 size=74"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "seconds": 180.0,
+      "workers": [
+        {
+          "seed": 292708782,
+          "shrunk_size": 73,
+          "correct_size": 73,
+          "target_errors": 1,
+          "evals": 2240860,
+          "progress": []
+        },
+        {
+          "seed": 292716701,
+          "shrunk_size": 73,
+          "correct_size": 73,
+          "target_errors": 1,
+          "evals": 2321015,
+          "progress": []
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "seconds": 178.6,
+      "workers": [
+        {
+          "seed": 393611809,
+          "shrunk_size": 73,
+          "correct_size": 73,
+          "target_errors": 1,
+          "evals": 3473558,
+          "progress": []
+        },
+        {
+          "seed": 393619728,
+          "shrunk_size": 73,
+          "correct_size": 73,
+          "target_errors": 1,
+          "evals": 3457044,
+          "progress": []
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "seconds": 10.0,
+      "workers": [
+        {
+          "seed": 494514836,
+          "shrunk_size": 73,
+          "correct_size": 73,
+          "target_errors": 1,
+          "evals": 251405,
+          "progress": []
+        },
+        {
+          "seed": 494522755,
+          "shrunk_size": 73,
+          "correct_size": 73,
+          "target_errors": 1,
+          "evals": 251405,
+          "progress": []
+        }
+      ]
+    }
+  ],
+  "summary_file": "/home/hatch/workspace/algorithm-machine/results/shrink_long_2026-12-26_seed909_fresh909.json"
+}
