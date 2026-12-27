@@ -1,0 +1,22 @@
+=== --window-from 24 --window-to 40 --seconds 600 --seed 81 --fixed-search --out results/n17_cpsat_min2_size71_w24_40_round7.json 2026-12-27T00:57:47+00:00
+base exact errors=1 window=[24,40) raw_inputs=131072 max_changes=16
+[round 0] raw=131072 distinct_states=1538 budget=600s
+[build] model built t=40s
+[incumbent 1] states=1538 objective=1000 changed=0 exact_errors=1 t=206s
+[cegis] failing sample=1 new raw inputs=0
+[done] status=FEASIBLE incumbents=1 best_exact_errors=1 648s -> results/n17_cpsat_min2_size71_w24_40_round7.json
+=== exit 0 2026-12-27T01:08:54+00:00
+=== --window-from 40 --window-to 56 --seconds 500 --seed 82 --out results/n17_cpsat_min2_size71_w40_56_round7.json 2026-12-27T01:08:54+00:00
+base exact errors=1 window=[40,56) raw_inputs=131072 max_changes=16
+[round 0] raw=131072 distinct_states=281 budget=500s
+[build] model built t=11s
+[incumbent 1] states=281 objective=1000 changed=0 exact_errors=1 t=51s
+[cegis] failing sample=1 new raw inputs=0
+[done] status=FEASIBLE incumbents=1 best_exact_errors=1 512s -> results/n17_cpsat_min2_size71_w40_56_round7.json
+=== exit 0 2026-12-27T01:17:41+00:00
+=== --window-from 8 --window-to 24 --seconds 400 --seed 83 --fixed-search --out results/n17_cpsat_min2_size71_w8_24_round7.json 2026-12-27T01:17:41+00:00
+base exact errors=1 window=[8,24) raw_inputs=131072 max_changes=16
+[round 0] raw=131072 distinct_states=13122 budget=400s
+/tmp/cpsat71_r7.sh: line 3: 11193 Killed                  ./.venv-sat/bin/python cpsat_minimize2.py --inputs 131072 --rounds 1 --workers 2 --max-changes 16 --max-memory-mb 1800 --base-file results/n17_size71_from72del1_errors1_round7.json "$@"
+=== exit 137 2026-12-27T01:20:13+00:00
+CHAIN71 DONE 2026-12-27T01:20:13+00:00

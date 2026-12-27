@@ -1,0 +1,29 @@
+=== --base-file results/n17_size72_seed202_errors1_fresh202.json --window-from 56 --window-to 72 --seconds 450 --seed 71 --fixed-search --out results/n17_cpsat_min2_seed202_w56_72_round7.json 2026-12-27T00:21:52+00:00
+base exact errors=1 window=[56,72) raw_inputs=131072 max_changes=16
+[round 0] raw=131072 distinct_states=55 budget=450s
+[build] model built t=2s
+[incumbent 1] states=55 objective=1000 changed=0 exact_errors=1 t=4s
+[cegis] failing sample=1 new raw inputs=0
+[done] status=FEASIBLE incumbents=1 best_exact_errors=1 452s -> results/n17_cpsat_min2_seed202_w56_72_round7.json
+=== exit 0 2026-12-27T00:29:31+00:00
+=== --base-file results/n17_size72_seed202_errors1_fresh202.json --window-from 40 --window-to 56 --seconds 650 --seed 72 --out results/n17_cpsat_min2_seed202_w40_56_round7.json 2026-12-27T00:29:31+00:00
+base exact errors=1 window=[40,56) raw_inputs=131072 max_changes=16
+[round 0] raw=131072 distinct_states=199 budget=650s
+[build] model built t=8s
+[incumbent 1] states=199 objective=1000 changed=0 exact_errors=1 t=81s
+[cegis] failing sample=1 new raw inputs=0
+[done] status=FEASIBLE incumbents=1 best_exact_errors=1 659s -> results/n17_cpsat_min2_seed202_w40_56_round7.json
+=== exit 0 2026-12-27T00:40:45+00:00
+=== --base-file results/n17_size72_seed707_errors1_fresh707.json --window-from 48 --window-to 64 --seconds 550 --seed 73 --fixed-search --out results/n17_cpsat_min2_seed707_w48_64_round7.json 2026-12-27T00:40:45+00:00
+base exact errors=1 window=[48,64) raw_inputs=131072 max_changes=16
+[round 0] raw=131072 distinct_states=140 budget=550s
+[build] model built t=7s
+[incumbent 1] states=140 objective=1000 changed=0 exact_errors=1 t=23s
+[cegis] failing sample=1 new raw inputs=0
+[done] status=FEASIBLE incumbents=1 best_exact_errors=1 558s -> results/n17_cpsat_min2_seed707_w48_64_round7.json
+=== exit 0 2026-12-27T00:50:26+00:00
+=== --base-file results/n17_size72_seed202_errors1_fresh202.json --window-from 32 --window-to 48 --seconds 800 --seed 74 --out results/n17_cpsat_min2_seed202_w32_48_round7.json 2026-12-27T00:50:26+00:00
+base exact errors=1 window=[32,48) raw_inputs=131072 max_changes=16
+[round 0] raw=131072 distinct_states=396 budget=800s
+[build] model built t=16s
+[incumbent 1] states=396 objective=1000 changed=0 exact_errors=1 t=97s

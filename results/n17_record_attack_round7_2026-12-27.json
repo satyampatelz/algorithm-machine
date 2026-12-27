@@ -1,0 +1,138 @@
+{
+ "round": 7,
+ "date": "2026-12-27",
+ "target": "n=17 size70 correct (world best known 71)",
+ "smallest_correct": 72,
+ "correct_72_basins": 2,
+ "best_size71_errors": 1,
+ "best_size72_errors": 0,
+ "seed_source": "own construction (round-6 layer net / Batcher-shrink basins; no published network)",
+ "layer_reheat": [
+  {
+   "depth": 12,
+   "seed": 111,
+   "evals": 2026639,
+   "seconds": 1928,
+   "exact_errors": 0,
+   "proof": "PASS",
+   "file": "results/n17_correct_size72_layer12_round7.json"
+  },
+  {
+   "depth": 13,
+   "seed": 222,
+   "evals": 4191961,
+   "seconds": 3221,
+   "exact_errors": 0,
+   "proof": "PASS",
+   "file": "results/n17_correct_size72_layer13_round7.json"
+  },
+  {
+   "depth": 12,
+   "size": 71,
+   "seed": 333,
+   "evals": 3470062,
+   "seconds": 1500,
+   "exact_errors": 1,
+   "file": "results/n17_layer_reheat71_round7_d12.json"
+  }
+ ],
+ "cpsat_windows": [
+  {
+   "basin": "seed202",
+   "window": [
+    56,
+    72
+   ],
+   "states": 55,
+   "seconds": 452,
+   "objective_broken": false,
+   "fixed_search": true
+  },
+  {
+   "basin": "seed202",
+   "window": [
+    40,
+    56
+   ],
+   "states": 199,
+   "seconds": 659,
+   "objective_broken": false
+  },
+  {
+   "basin": "seed707",
+   "window": [
+    48,
+    64
+   ],
+   "states": 140,
+   "seconds": 558,
+   "objective_broken": false,
+   "fixed_search": true
+  },
+  {
+   "basin": "seed202",
+   "window": [
+    32,
+    48
+   ],
+   "states": 396,
+   "seconds": 420,
+   "objective_broken": false,
+   "note": "stopped early after correct 72 found"
+  },
+  {
+   "basin": "size71-del1",
+   "window": [
+    24,
+    40
+   ],
+   "states": 1538,
+   "seconds": 648,
+   "objective_broken": false,
+   "fixed_search": true
+  },
+  {
+   "basin": "size71-del1",
+   "window": [
+    40,
+    56
+   ],
+   "states": 281,
+   "seconds": 512,
+   "objective_broken": false
+  },
+  {
+   "basin": "size71-del1",
+   "window": [
+    8,
+    24
+   ],
+   "states": 13122,
+   "objective_broken": false,
+   "note": "OOM killed"
+  }
+ ],
+ "deletion_diag": {
+  "layer12_best": {
+   "step": 45,
+   "pair": [
+    1,
+    3
+   ],
+   "errors71": 1
+  },
+  "layer13_best": {
+   "step": 66,
+   "pair": [
+    1,
+    2
+   ],
+   "errors71": 1
+  }
+ },
+ "dropped": [
+  "longer CP-SAT on old errors=1 basins (budget moved to 71 after 72 found)",
+  "early-window CP-SAT (state explosion/OOM)"
+ ],
+ "tests": "17/17 OK"
+}
