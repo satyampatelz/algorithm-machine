@@ -1,0 +1,4 @@
+[reheat] start D=12 exact_errors=1 size=71
+[reheat] cycle 0 D=12 new best exact_errors=0 t=114s evals=87965
+[reheat] cycle 0 done local_best=0 global_best=0 evals=87963
+[reheat done] best exact_errors=0 depth=12 evals=87965 114s
