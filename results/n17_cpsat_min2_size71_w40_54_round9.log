@@ -1,0 +1,6 @@
+base exact errors=1 window=[40,54) raw_inputs=131072 max_changes=14
+[round 0] raw=131072 distinct_states=209 budget=800s
+[build] model built t=6s
+[incumbent 1] states=209 objective=1000 changed=0 exact_errors=1 t=31s
+[cegis] failing sample=1 new raw inputs=0
+[done] status=FEASIBLE incumbents=1 best_exact_errors=1 806s -> results/n17_cpsat_min2_size71_w40_54_round9.json

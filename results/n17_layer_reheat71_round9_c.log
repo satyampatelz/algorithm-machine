@@ -1,0 +1,168 @@
+[reheat] start D=12 exact_errors=28720 size=71
+[reheat] cycle 0 D=12 new best exact_errors=27600 t=0s evals=3
+[reheat] cycle 0 D=12 new best exact_errors=27509 t=0s evals=9
+[reheat] cycle 0 D=12 new best exact_errors=27335 t=0s evals=20
+[reheat] cycle 0 D=12 new best exact_errors=26851 t=0s evals=96
+[reheat] cycle 0 D=12 new best exact_errors=18370 t=0s evals=103
+[reheat] cycle 0 D=12 new best exact_errors=18325 t=0s evals=113
+[reheat] cycle 0 D=12 new best exact_errors=18227 t=0s evals=116
+[reheat] cycle 0 D=12 new best exact_errors=18122 t=0s evals=131
+[reheat] cycle 0 D=12 new best exact_errors=15038 t=0s evals=223
+[reheat] cycle 0 D=12 new best exact_errors=14980 t=0s evals=230
+[reheat] cycle 0 D=12 new best exact_errors=13779 t=0s evals=239
+[reheat] cycle 0 D=12 new best exact_errors=11014 t=0s evals=246
+[reheat] cycle 0 D=12 new best exact_errors=10627 t=0s evals=294
+[reheat] cycle 0 D=12 new best exact_errors=10383 t=0s evals=305
+[reheat] cycle 0 D=12 new best exact_errors=9744 t=0s evals=327
+[reheat] cycle 0 D=12 new best exact_errors=9474 t=0s evals=361
+[reheat] cycle 0 D=12 new best exact_errors=9465 t=0s evals=382
+[reheat] cycle 0 D=12 new best exact_errors=9285 t=0s evals=394
+[reheat] cycle 0 D=12 new best exact_errors=9283 t=0s evals=446
+[reheat] cycle 0 D=12 new best exact_errors=9050 t=0s evals=506
+[reheat] cycle 0 D=12 new best exact_errors=8916 t=0s evals=567
+[reheat] cycle 0 D=12 new best exact_errors=8724 t=0s evals=589
+[reheat] cycle 0 D=12 new best exact_errors=8434 t=0s evals=661
+[reheat] cycle 0 D=12 new best exact_errors=8326 t=0s evals=687
+[reheat] cycle 0 D=12 new best exact_errors=8277 t=0s evals=712
+[reheat] cycle 0 D=12 new best exact_errors=8265 t=0s evals=721
+[reheat] cycle 0 D=12 new best exact_errors=8243 t=0s evals=741
+[reheat] cycle 0 D=12 new best exact_errors=7629 t=1s evals=868
+[reheat] cycle 0 D=12 new best exact_errors=7400 t=1s evals=949
+[reheat] cycle 0 D=12 new best exact_errors=6824 t=1s evals=951
+[reheat] cycle 0 D=12 new best exact_errors=4407 t=1s evals=999
+[reheat] cycle 0 D=12 new best exact_errors=4227 t=1s evals=1058
+[reheat] cycle 0 D=12 new best exact_errors=3441 t=1s evals=1207
+[reheat] cycle 0 D=12 new best exact_errors=3428 t=1s evals=1324
+[reheat] cycle 0 D=12 new best exact_errors=3382 t=1s evals=1327
+[reheat] cycle 0 D=12 new best exact_errors=3273 t=1s evals=1330
+[reheat] cycle 0 D=12 new best exact_errors=3113 t=1s evals=1392
+[reheat] cycle 0 D=12 new best exact_errors=2980 t=1s evals=1412
+[reheat] cycle 0 D=12 new best exact_errors=2976 t=1s evals=1414
+[reheat] cycle 0 D=12 new best exact_errors=2880 t=1s evals=1580
+[reheat] cycle 0 D=12 new best exact_errors=2644 t=1s evals=1599
+[reheat] cycle 0 D=12 new best exact_errors=2639 t=1s evals=1725
+[reheat] cycle 0 D=12 new best exact_errors=2638 t=1s evals=1730
+[reheat] cycle 0 D=12 new best exact_errors=2628 t=1s evals=1755
+[reheat] cycle 0 D=12 new best exact_errors=2624 t=1s evals=1762
+[reheat] cycle 0 D=12 new best exact_errors=2609 t=1s evals=2138
+[reheat] cycle 0 D=12 new best exact_errors=2550 t=1s evals=2329
+[reheat] cycle 0 D=12 new best exact_errors=2514 t=1s evals=2350
+[reheat] cycle 0 D=12 new best exact_errors=2379 t=2s evals=2499
+[reheat] cycle 0 D=12 new best exact_errors=2371 t=2s evals=2721
+[reheat] cycle 0 D=12 new best exact_errors=2281 t=2s evals=2865
+[reheat] cycle 0 D=12 new best exact_errors=2265 t=2s evals=2995
+[reheat] cycle 0 D=12 new best exact_errors=2171 t=2s evals=3019
+[reheat] cycle 0 D=12 new best exact_errors=2155 t=2s evals=3035
+[reheat] cycle 0 D=12 new best exact_errors=2151 t=2s evals=3146
+[reheat] cycle 0 D=12 new best exact_errors=2105 t=2s evals=3506
+[reheat] cycle 0 D=12 new best exact_errors=2094 t=2s evals=3520
+[reheat] cycle 0 D=12 new best exact_errors=1788 t=2s evals=3529
+[reheat] cycle 0 D=12 new best exact_errors=1769 t=2s evals=3570
+[reheat] cycle 0 D=12 new best exact_errors=1706 t=2s evals=3648
+[reheat] cycle 0 D=12 new best exact_errors=1664 t=2s evals=3667
+[reheat] cycle 0 D=12 new best exact_errors=1442 t=2s evals=3856
+[reheat] cycle 0 D=12 new best exact_errors=1286 t=2s evals=3995
+[reheat] cycle 0 D=12 new best exact_errors=1280 t=2s evals=4029
+[reheat] cycle 0 D=12 new best exact_errors=1129 t=3s evals=4628
+[reheat] cycle 0 D=12 new best exact_errors=1123 t=3s evals=5843
+[reheat] cycle 0 D=12 new best exact_errors=1008 t=3s evals=5946
+[reheat] cycle 0 D=12 new best exact_errors=930 t=4s evals=6083
+[reheat] cycle 0 D=12 new best exact_errors=919 t=4s evals=6141
+[reheat] cycle 0 D=12 new best exact_errors=884 t=4s evals=6523
+[reheat] cycle 0 D=12 new best exact_errors=858 t=4s evals=6661
+[reheat] cycle 0 D=12 new best exact_errors=761 t=4s evals=6672
+[reheat] cycle 0 D=12 new best exact_errors=743 t=4s evals=7830
+[reheat] cycle 0 D=12 new best exact_errors=739 t=5s evals=8036
+[reheat] cycle 0 D=12 new best exact_errors=731 t=5s evals=8498
+[reheat] cycle 0 D=12 new best exact_errors=730 t=6s evals=10771
+[reheat] cycle 0 D=12 new best exact_errors=724 t=7s evals=12864
+[reheat] cycle 0 D=12 new best exact_errors=714 t=7s evals=13683
+[reheat] cycle 0 D=12 new best exact_errors=694 t=7s evals=14109
+[reheat] cycle 0 D=12 new best exact_errors=693 t=9s evals=15780
+[reheat] cycle 0 D=12 new best exact_errors=520 t=9s evals=15817
+[reheat] cycle 0 D=12 new best exact_errors=510 t=9s evals=15847
+[reheat] cycle 0 D=12 new best exact_errors=507 t=9s evals=15934
+[reheat] cycle 0 D=12 new best exact_errors=483 t=9s evals=15981
+[reheat] cycle 0 D=12 new best exact_errors=479 t=9s evals=16163
+[reheat] cycle 0 D=12 new best exact_errors=477 t=9s evals=16188
+[reheat] cycle 0 D=12 new best exact_errors=468 t=9s evals=16264
+[reheat] cycle 0 D=12 new best exact_errors=426 t=10s evals=16530
+[reheat] cycle 0 D=12 new best exact_errors=387 t=10s evals=17074
+[reheat] cycle 0 D=12 new best exact_errors=352 t=10s evals=17850
+[reheat] cycle 0 D=12 new best exact_errors=334 t=13s evals=23215
+[reheat] cycle 0 D=12 new best exact_errors=333 t=13s evals=23468
+[reheat] cycle 0 D=12 new best exact_errors=258 t=13s evals=23740
+[reheat] cycle 0 D=12 new best exact_errors=245 t=14s evals=24781
+[reheat] cycle 0 D=12 new best exact_errors=236 t=14s evals=25394
+[reheat] cycle 0 D=12 new best exact_errors=210 t=14s evals=25401
+[reheat] cycle 0 D=12 new best exact_errors=202 t=16s evals=29744
+[reheat] cycle 0 D=12 new best exact_errors=187 t=19s evals=33192
+[reheat] cycle 0 D=12 new best exact_errors=171 t=25s evals=41144
+[reheat] cycle 0 D=12 new best exact_errors=167 t=25s evals=41244
+[reheat] cycle 0 D=12 new best exact_errors=156 t=25s evals=41449
+[reheat] cycle 0 D=12 new best exact_errors=153 t=26s evals=42649
+[reheat] cycle 0 D=12 new best exact_errors=140 t=40s evals=67283
+[reheat] cycle 0 D=12 new best exact_errors=134 t=41s evals=68630
+[reheat] cycle 0 D=12 new best exact_errors=120 t=44s evals=74031
+[reheat] cycle 0 D=12 new best exact_errors=119 t=54s evals=89592
+[reheat] cycle 0 D=12 new best exact_errors=109 t=56s evals=93419
+[reheat] cycle 0 D=12 new best exact_errors=107 t=58s evals=96691
+[reheat] cycle 0 D=12 new best exact_errors=105 t=64s evals=108375
+[reheat] cycle 0 D=12 new best exact_errors=104 t=64s evals=108681
+[reheat] cycle 0 D=12 new best exact_errors=101 t=70s evals=118540
+[reheat] cycle 0 D=12 new best exact_errors=99 t=70s evals=119118
+[reheat] cycle 0 D=12 new best exact_errors=97 t=97s evals=169807
+[reheat] cycle 0 D=12 new best exact_errors=93 t=98s evals=170536
+[reheat] cycle 0 D=12 new best exact_errors=86 t=99s evals=173790
+[reheat] cycle 0 D=12 new best exact_errors=85 t=141s evals=248479
+[reheat] cycle 0 D=12 new best exact_errors=84 t=145s evals=255746
+[reheat] cycle 0 D=12 new best exact_errors=79 t=155s evals=272734
+[reheat] cycle 0 done local_best=79 global_best=79 evals=434421
+[reheat] cycle 1 D=12 new best exact_errors=74 t=248s evals=448787
+[reheat] cycle 1 D=12 new best exact_errors=73 t=253s evals=460288
+[reheat] cycle 1 D=12 new best exact_errors=71 t=254s evals=460862
+[reheat] cycle 1 D=12 new best exact_errors=64 t=308s evals=562964
+[reheat] cycle 1 D=12 new best exact_errors=63 t=322s evals=590849
+[reheat] cycle 1 D=12 new best exact_errors=61 t=383s evals=704758
+[reheat] cycle 1 done local_best=61 global_best=61 evals=456162
+[reheat] cycle 2 D=12 new best exact_errors=60 t=559s evals=1034714
+[reheat] cycle 2 D=12 new best exact_errors=59 t=561s evals=1038340
+[reheat] cycle 2 D=12 new best exact_errors=54 t=561s evals=1039047
+[reheat] cycle 2 D=12 new best exact_errors=51 t=563s evals=1040838
+[reheat] cycle 2 D=12 new best exact_errors=48 t=593s evals=1096918
+[reheat] cycle 2 D=12 new best exact_errors=46 t=596s evals=1102032
+[reheat] cycle 2 D=12 new best exact_errors=44 t=597s evals=1104079
+[reheat] cycle 2 D=12 new best exact_errors=40 t=599s evals=1107719
+[reheat] cycle 2 D=12 new best exact_errors=34 t=603s evals=1115829
+[reheat] cycle 2 D=12 new best exact_errors=32 t=608s evals=1125361
+[reheat] cycle 2 done local_best=32 global_best=32 evals=432629
+[reheat] cycle 3 D=12 new best exact_errors=31 t=806s evals=1481527
+[reheat] cycle 3 D=12 new best exact_errors=25 t=811s evals=1491422
+[reheat] cycle 3 D=12 new best exact_errors=24 t=813s evals=1495929
+[reheat] cycle 3 D=12 new best exact_errors=20 t=814s evals=1497401
+[reheat] cycle 3 D=12 new best exact_errors=15 t=815s evals=1499398
+[reheat] cycle 3 D=12 new best exact_errors=14 t=816s evals=1501718
+[reheat] cycle 3 D=12 new best exact_errors=13 t=817s evals=1503669
+[reheat] cycle 3 D=12 new best exact_errors=12 t=818s evals=1505257
+[reheat] cycle 3 D=12 new best exact_errors=11 t=835s evals=1535328
+[reheat] cycle 3 D=12 new best exact_errors=9 t=906s evals=1662836
+[reheat] cycle 3 D=12 new best exact_errors=8 t=932s evals=1708637
+[reheat] cycle 3 done local_best=8 global_best=8 evals=435608
+[reheat] cycle 4 done local_best=8 global_best=8 evals=446896
+[reheat] cycle 5 done local_best=59 global_best=8 evals=436262
+[reheat] cycle 6 done local_best=89 global_best=8 evals=432376
+[reheat] cycle 7 D=12 new best exact_errors=7 t=1882s evals=3550318
+[reheat] cycle 7 done local_best=7 global_best=7 evals=569851
+[reheat] cycle 8 done local_best=60 global_best=7 evals=575376
+[reheat] cycle 9 done local_best=21 global_best=7 evals=601325
+[reheat] cycle 10 done local_best=24 global_best=7 evals=480542
+[reheat] cycle 11 done local_best=196 global_best=7 evals=420494
+[reheat] cycle 12 done local_best=50 global_best=7 evals=424835
+[reheat] cycle 13 done local_best=54 global_best=7 evals=415045
+[reheat] cycle 14 done local_best=28 global_best=7 evals=418179
+[reheat] cycle 15 D=12 new best exact_errors=5 t=3701s evals=7153102
+[reheat] cycle 15 D=12 new best exact_errors=4 t=3742s evals=7225172
+[reheat] cycle 15 D=12 new best exact_errors=3 t=3748s evals=7234250
+[reheat] cycle 15 D=12 new best exact_errors=2 t=3840s evals=7390019
+[reheat] cycle 15 done local_best=2 global_best=2 evals=410355
+[reheat] cycle 16 done local_best=2 global_best=2 evals=414855

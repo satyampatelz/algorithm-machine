@@ -1,0 +1,108 @@
+{
+ "round": 9,
+ "date": "2026-12-27",
+ "target": "n=17 size70 correct (world best 71)",
+ "smallest_correct": 72,
+ "best_size71_errors": 1,
+ "best_size70_errors": null,
+ "record": false,
+ "seed_source": "own construction (round-7 correct-72 deletion basins + round-8 perturbed fresh net; no published network)",
+ "reheat_evals_at_least": 30120673,
+ "note": "phase-1 workers SIGTERM-killed externally at ~4282/5400s (D at ~1809/2700s); evals count completed cycles only; phase-2 1200s x4 completed",
+ "runs": [
+  {
+   "tag": "A",
+   "seed": 5555,
+   "depth": 12,
+   "start": "delA errors1",
+   "evals": 8046570,
+   "best_exact_errors": 1
+  },
+  {
+   "tag": "B",
+   "seed": 6666,
+   "depth": 13,
+   "start": "delB errors1",
+   "evals": 7366696,
+   "best_exact_errors": 1
+  },
+  {
+   "tag": "C",
+   "seed": 9999,
+   "depth": 12,
+   "start": "fresh perturbed errors13",
+   "evals": 7805211,
+   "best_exact_errors": 2
+  },
+  {
+   "tag": "D",
+   "seed": 12121,
+   "depth": 12,
+   "start": "C incumbent errors7",
+   "evals": 3100215,
+   "best_exact_errors": 2
+  },
+  {
+   "tag": "A2",
+   "seed": 31313,
+   "depth": 12,
+   "start": "A",
+   "evals": 963358,
+   "best_exact_errors": 1
+  },
+  {
+   "tag": "B2",
+   "seed": 41414,
+   "depth": 13,
+   "start": "B",
+   "evals": 926037,
+   "best_exact_errors": 1
+  },
+  {
+   "tag": "C2",
+   "seed": 51515,
+   "depth": 12,
+   "start": "C",
+   "evals": 939576,
+   "best_exact_errors": 2
+  },
+  {
+   "tag": "D2",
+   "seed": 61616,
+   "depth": 12,
+   "start": "D",
+   "evals": 973010,
+   "best_exact_errors": 2
+  }
+ ],
+ "cpsat": [
+  {
+   "window": [
+    20,
+    34
+   ],
+   "basin": "delA",
+   "distinct_states": 2282,
+   "seconds": 872,
+   "objective": 1000,
+   "base_objective": 1000,
+   "incumbents": 1,
+   "best_exact_errors": 1
+  },
+  {
+   "window": [
+    40,
+    54
+   ],
+   "basin": "delB",
+   "distinct_states": 209,
+   "seconds": 806,
+   "objective": 1000,
+   "base_objective": 1000,
+   "incumbents": 1,
+   "best_exact_errors": 1
+  }
+ ],
+ "fresh_basin": "errors 13 -> 2, third distinct basin",
+ "tests": "17/17 OK"
+}
