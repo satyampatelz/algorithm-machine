@@ -197,6 +197,15 @@ def solve_once(base, wf, wt, states, hint_net, args, meta, curve, t0,
     solver.parameters.num_search_workers = args.workers
     solver.parameters.max_memory_in_mb = args.max_memory_mb
     solver.parameters.random_seed = args.seed
+    if getattr(args, "fixed_search", False):
+        # Decision strategy (round 7): decide comparator wires first,
+        # hinted wire (value 1) preferred; CP-SAT still proves bounds.
+        vars_ = []
+        for p in range(wf, wt):
+            vars_.extend(L[p]); vars_.extend(U[p])
+        model.AddDecisionStrategy(
+            vars_, cp_model.CHOOSE_FIRST, cp_model.SELECT_MAX_VALUE)
+        solver.parameters.search_branching = cp_model.FIXED_SEARCH
 
     print(f'[build] model built t={time.time()-t0:.0f}s', flush=True)
     saver = Saver(base, (wf, wt), L, U, args.out, meta, curve, t0)
@@ -224,6 +233,8 @@ def main():
     ap.add_argument("--max-memory-mb", type=int, default=1800)
     ap.add_argument("--rounds", type=int, default=6)
     ap.add_argument("--cegis-add", type=int, default=512)
+    ap.add_argument("--fixed-search", action="store_true",
+                    help="decision strategy on comparator wires + FIXED_SEARCH")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -252,6 +263,7 @@ def main():
         "max_changes": args.max_changes,
         "seconds_budget": args.seconds,
         "workers": args.workers,
+        "fixed_search": bool(args.fixed_search),
         "rounds": args.rounds,
     }
     t0 = time.time()

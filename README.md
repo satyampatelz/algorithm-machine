@@ -192,6 +192,17 @@ Doston ke laptop par alag seed chalao, best result baanto.
   evals) depth-12 par errors=11, depth-11 par errors=15 tak gayi.
   **72 abhi bhi nahi mila**, best errors=1, sabse chhota sahi 73.
   Report: `results/n17_record_attack_round6_2026-12-27.md`.
+- Saatva round (usi din, ~75 minute): **72 MIL GAYA.** Layer reheat
+  (`layer_reheat.c`, round-6 ke errors=11 net se reheat cycle +
+  perturbation) depth-12 par 1928s me aur depth-13 par 3221s me —
+  **do alag sahi 72 formula, dono proof PASS** saare 131,072 input
+  par. Sabse chhota sahi ab 72 hai. CP-SAT width-16 window
+  (fixed-search ke saath bhi) objective 1000 kabhi nahi tod paya.
+  71 par hamla: deletion se errors=1 wale do shallow basin mile,
+  layer reheat size-71 (34.7 lakh evals) aur CP-SAT window phir bhi
+  errors=1 par atke. Duniya ka best 71, record 70 — abhi 1 step
+  peeche hain, record claim nahi hai.
+  Report: `results/n17_record_attack_round7_2026-12-27.md`.
 - V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
   errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
   long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur
@@ -215,6 +226,7 @@ round5_search.c shaped-fitness annealing + 5-basin crossover (exact recheck)
 cpsat_minimize.py CP-SAT minimize-violations repair, window ghuma kar
 cpsat_minimize2.py wahi, prefix-state dedupe + weight ke saath (exact objective)
 layer_search.c  depth-bandhi layer khoj, exact fitness (round 6)
+layer_reheat.c  layer net se reheat cycle khoj, exact fitness (round 7, 72 mila)
 proof.py        alag se pakka proof check
 cli.py          chalane wale command
 test_machine.py unit tests
