@@ -1,0 +1,8 @@
+{
+ "method": "layer-structured annealing: depth-constrained matchings, layer-preserving moves, exact bit-parallel fitness over all 131072 inputs",
+ "seed_source": "own construction (seed-derived from Batcher-shrink basins and random shallow nets; no published network)",
+ "n": 17, "size": 72, "depth": 12, "exact_errors": 11,
+ "evals": 3106808, "seconds": 1239.1, "restarts": 3,
+ "restart_stats": [{"restart": 0, "depth": 11, "init": "seed", "best_exact_errors": 24, "evals": 1004787}, {"restart": 1, "depth": 10, "init": "random", "best_exact_errors": 311, "evals": 1183262}],
+ "network_1_based": [[4, 10], [3, 5], [7, 8], [12, 17], [11, 14], [2, 6], [9, 16], [1, 15], [9, 11], [5, 16], [1, 13], [8, 14], [4, 7], [6, 10], [2, 12], [1, 12], [5, 15], [7, 13], [2, 3], [14, 15], [1, 4], [7, 12], [3, 11], [2, 9], [6, 17], [10, 15], [11, 17], [13, 14], [3, 4], [7, 9], [5, 8], [11, 13], [14, 17], [10, 16], [5, 6], [9, 12], [1, 2], [12, 13], [6, 10], [15, 17], [4, 8], [15, 16], [10, 12], [4, 6], [8, 14], [2, 7], [3, 5], [9, 11], [4, 9], [8, 10], [12, 14], [13, 15], [6, 11], [5, 7], [2, 3], [6, 9], [7, 8], [11, 12], [10, 13], [3, 5], [14, 15], [10, 11], [6, 7], [12, 13], [8, 9], [4, 5], [7, 8], [9, 10], [11, 12], [5, 6], [13, 14], [15, 16]]
+}

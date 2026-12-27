@@ -1,0 +1,9 @@
+base exact errors=1 window=[24,48) raw_inputs=32768 max_changes=12
+[round 0] raw=32768 distinct_states=898 budget=600s
+[build] model built t=35s
+[incumbent 1] states=898 objective=1000 changed=0 exact_errors=1 t=148s
+[cegis] failing sample=1 new raw inputs=0
+[cegis] growing structured pool by 46558
+[round 1] raw=79326 distinct_states=937 budget=858s
+[build] model built t=665s
+[incumbent 2] states=937 objective=1000 changed=0 exact_errors=1 t=732s
