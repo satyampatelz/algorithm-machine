@@ -1,0 +1,8 @@
+{
+ "method": "layer reheat annealing (round 7): start from round-6 depth-12 errors=11 net, reheat cycles from global best + perturbation, layer-preserving + occasional layer-breaking moves, exact bit-parallel fitness over all 131072 inputs",
+ "seed_source": "own construction (round-6 layer net, itself seed-derived from Batcher-shrink basins and random shallow nets; no published network)",
+ "n": 17, "size": 71, "depth": 12, "exact_errors": 13,
+ "evals": 3006862, "seconds": 2400.0, "restarts": 6,
+ "restart_stats": [{"cycle": 0, "depth": 12, "perturb": 0, "local_best": 34, "evals": 523849}, {"cycle": 1, "depth": 12, "perturb": 2, "local_best": 22, "evals": 518203}, {"cycle": 2, "depth": 12, "perturb": 3, "local_best": 38, "evals": 498797}, {"cycle": 3, "depth": 12, "perturb": 4, "local_best": 13, "evals": 536433}, {"cycle": 4, "depth": 12, "perturb": 5, "local_best": 39, "evals": 538095}, {"cycle": 5, "depth": 12, "perturb": 6, "local_best": 23, "evals": 391478}],
+ "network_1_based": [[11, 15], [9, 17], [2, 6], [10, 13], [8, 12], [3, 7], [15, 17], [1, 6], [6, 12], [4, 5], [1, 16], [2, 14], [8, 9], [1, 3], [5, 6], [7, 16], [4, 11], [2, 10], [13, 14], [9, 11], [7, 13], [14, 17], [3, 5], [1, 4], [10, 15], [2, 8], [6, 16], [3, 10], [7, 9], [1, 2], [4, 8], [12, 14], [16, 17], [11, 13], [5, 15], [9, 10], [2, 3], [6, 12], [10, 11], [8, 9], [12, 15], [14, 16], [4, 7], [5, 6], [9, 10], [11, 12], [15, 16], [13, 14], [3, 7], [2, 4], [14, 15], [6, 10], [5, 9], [11, 13], [3, 4], [7, 8], [9, 11], [6, 8], [10, 13], [12, 14], [5, 7], [6, 9], [10, 12], [8, 11], [13, 14], [15, 16], [4, 5], [10, 11], [8, 9], [6, 7], [12, 13]]
+}

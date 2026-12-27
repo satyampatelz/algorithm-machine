@@ -1,0 +1,84 @@
+{
+ "round": 8,
+ "date": "2026-12-27",
+ "target": "n=17 size70 correct (world best 71)",
+ "smallest_correct": 72,
+ "best_size71_errors": 1,
+ "best_size70_errors": null,
+ "seed_source": "own construction (round-7 correct-72 deletion basins; no published network)",
+ "total_exact_evals": 43214887,
+ "wall_seconds_approx": 5100,
+ "runs": [
+  {
+   "name": "A reheat d12 delA thi0.7 pert6",
+   "evals": 3324096,
+   "seconds": 2400,
+   "best_exact_errors": 1
+  },
+  {
+   "name": "B reheat d13 delB thi1.6 pert12",
+   "evals": 3293248,
+   "seconds": 2400,
+   "best_exact_errors": 1
+  },
+  {
+   "name": "C fresh d11 thi300",
+   "evals": 3579053,
+   "seconds": 2400,
+   "best_exact_errors": 29
+  },
+  {
+   "name": "D reheat d12 delB thi0.5 pert4",
+   "evals": 3378253,
+   "seconds": 2400,
+   "best_exact_errors": 1
+  },
+  {
+   "name": "D-pert perturbed72 thi2.5",
+   "evals": 3006862,
+   "seconds": 2400,
+   "best_exact_errors": 13
+  },
+  {
+   "name": "E shaped d12 thi100",
+   "evals": 3131303,
+   "seconds": 2400,
+   "best_exact_errors": 1
+  },
+  {
+   "name": "F shaped d13 thi60",
+   "evals": 3041546,
+   "seconds": 2400,
+   "best_exact_errors": 1
+  },
+  {
+   "name": "G beam71 delA beam300 lvl4",
+   "evals": 7380585,
+   "seconds": 817,
+   "best_exact_errors": 1
+  },
+  {
+   "name": "H beam71 delB beam300 lvl4",
+   "evals": 7626285,
+   "seconds": 846,
+   "best_exact_errors": 1
+  },
+  {
+   "name": "I reheat d11 from C",
+   "evals": 2825357,
+   "seconds": 1500,
+   "best_exact_errors": 64
+  },
+  {
+   "name": "J reheat d13 delA thi1.2",
+   "evals": 2628299,
+   "seconds": 1500,
+   "best_exact_errors": 1
+  }
+ ],
+ "dropped": [
+  "crossover seed errors=58833",
+  "shaped fitness weak gradient at errors=1",
+  "depth-11 fresh best 29"
+ ]
+}

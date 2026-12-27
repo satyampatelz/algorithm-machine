@@ -1,0 +1,12 @@
+[reheat] start D=12 exact_errors=1 size=71
+[reheat] cycle 0 done local_best=1 global_best=1 evals=459801
+[reheat] cycle 1 done local_best=1 global_best=1 evals=269297
+[reheat] cycle 2 done local_best=70 global_best=1 evals=275573
+[reheat] cycle 3 done local_best=1 global_best=1 evals=320037
+[reheat] cycle 4 done local_best=6 global_best=1 evals=374287
+[reheat] cycle 5 done local_best=73 global_best=1 evals=296109
+[reheat] cycle 6 done local_best=2 global_best=1 evals=290200
+[reheat] cycle 7 done local_best=1 global_best=1 evals=355851
+[reheat] cycle 8 done local_best=1 global_best=1 evals=384898
+[reheat] cycle 9 done local_best=1 global_best=1 evals=298032
+[reheat done] best exact_errors=1 depth=12 evals=3324096 2400s
