@@ -203,6 +203,14 @@ Doston ke laptop par alag seed chalao, best result baanto.
   errors=1 par atke. Duniya ka best 71, record 70 — abhi 1 step
   peeche hain, record claim nahi hai.
   Report: `results/n17_record_attack_round7_2026-12-27.md`.
+- Aathva round (usi din, ~85 minute): 71 par poora hamla — layer
+  reheat dono errors=1 basin par depth 11/12/13 aur alag-alag
+  temp/perturbation schedule (`layer_reheat2.c`), shaped-fitness
+  reheat (`layer_reheat3.c`), aur 4-level beam repair size-71
+  (`beam_repair71.c`). Kul ~4.32 crore exact evals. **71 abhi nahi
+  mila**, best errors=1 hi hai; sabse chhota sahi 72 hai. Fresh
+  depth-11 region errors=29 tak aaya, crossover seed bekaar nikla.
+  Report: `results/n17_record_attack_round8_2026-12-27.md`.
 - V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
   errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
   long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur
@@ -227,6 +235,10 @@ cpsat_minimize.py CP-SAT minimize-violations repair, window ghuma kar
 cpsat_minimize2.py wahi, prefix-state dedupe + weight ke saath (exact objective)
 layer_search.c  depth-bandhi layer khoj, exact fitness (round 6)
 layer_reheat.c  layer net se reheat cycle khoj, exact fitness (round 7, 72 mila)
+layer_reheat2.c wahi, temp/perturbation/slice parameter ke saath (round 8)
+layer_reheat3.c shaped-fitness (errors + inversion gradient) reheat (round 8)
+beam_repair71.c size-71 beam repair, 4 coordinated badlav (round 8)
+diag8.py        exact errors + deletion diagnostic (round 8)
 proof.py        alag se pakka proof check
 cli.py          chalane wale command
 test_machine.py unit tests
