@@ -219,6 +219,17 @@ Doston ke laptop par alag seed chalao, best result baanto.
   errors=1 hi hai; sabse chhota sahi 72 hai. Pehle phase ke worker
   bahar se SIGTERM se band hue, incumbent save se bache.
   Report: `results/n17_record_attack_round9_2026-12-27.md`.
+- Dasva round (usi din, ~3 ghante 20 minute): **71 MIL GAYA —
+  duniya ke best ke barabar.** Phase 1 me 2 ghante ki reheat chaar
+  basin par (best errors 1, 1, 2, aur fresh perturbed basin bhi 2),
+  phase 2 me schedule badalte hi delA basin thi0.5 pert4 par sirf
+  114 second me **sahi 71 formula** mila, proof PASS saare 131,072
+  input par (`results/n17_correct_size71_round10.json`). Ye record
+  nahi hai — record 70 hai. Phir 70 par 40 minute hamla: deletion
+  basin errors=3 tak aaya, baaki seed 9/36/133 par rahe. Kul
+  ~3.50 crore exact evals. Sabse chhota sahi ab 71 hai, 70 abhi
+  nahi mila.
+  Report: `results/n17_record_attack_round10_2026-12-27.md`.
 - V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
   errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
   long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur
