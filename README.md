@@ -211,6 +211,14 @@ Doston ke laptop par alag seed chalao, best result baanto.
   mila**, best errors=1 hi hai; sabse chhota sahi 72 hai. Fresh
   depth-11 region errors=29 tak aaya, crossover seed bekaar nikla.
   Report: `results/n17_record_attack_round8_2026-12-27.md`.
+- Nauva round (usi din, ~2 ghante): 71 par lambi layer reheat dono
+  errors=1 basin par alag schedule se, fresh depth-12 region
+  errors 13 → **2** (teesra alag basin), aur CP-SAT exact-objective
+  width-14 window dono basin par (objective 1000, base, kabhi toota
+  nahi). Kul >=3.01 crore exact evals. **71 abhi nahi mila**, best
+  errors=1 hi hai; sabse chhota sahi 72 hai. Pehle phase ke worker
+  bahar se SIGTERM se band hue, incumbent save se bache.
+  Report: `results/n17_record_attack_round9_2026-12-27.md`.
 - V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
   errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
   long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur
