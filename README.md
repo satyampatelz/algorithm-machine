@@ -230,6 +230,14 @@ Doston ke laptop par alag seed chalao, best result baanto.
   ~3.50 crore exact evals. Sabse chhota sahi ab 71 hai, 70 abhi
   nahi mila.
   Report: `results/n17_record_attack_round10_2026-12-27.md`.
+- Gyarahva round (2026-12-28, ~5.36 crore exact evals): 70 par cold
+  layer reheat kai schedule se (thi0.25-0.8). E deletion basin har
+  schedule par errors=3 par atka, lekin H perturbed basin errors
+  9 → 5 → **3** aaya — ab size-70 errors=3 do alag basin me hai.
+  Dusra sahi 71 nahi mila (fresh basin errors=1). **70 abhi nahi
+  mila, record nahi toota**; sabse chhota sahi 71 hi hai. Do daud
+  bahar se SIGTERM se kati, incumbent save se bache.
+  Report: `results/n17_record_attack_round11_2026-12-28.md`.
 - V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
   errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
   long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur
