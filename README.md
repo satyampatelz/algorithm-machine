@@ -238,6 +238,13 @@ Doston ke laptop par alag seed chalao, best result baanto.
   mila, record nahi toota**; sabse chhota sahi 71 hi hai. Do daud
   bahar se SIGTERM se kati, incumbent save se bache.
   Report: `results/n17_record_attack_round11_2026-12-28.md`.
+- Barahva round (2026-12-29, 1 ghanta, ~62.6 lakh exact evals): 70
+  par H basin me teen cold schedule (thi0.35/0.5/0.8) aur D2 basin
+  par dusre 71 ki khoj. H basin is round errors=3 se neeche nahi
+  gaya (incumbent seed se 70/70 pair common — koi sudhaar nahi),
+  dusra 71 bhi nahi mila (errors=1). **70 abhi nahi mila, record
+  nahi toota**; sabse chhota sahi 71 hi hai.
+  Report: `results/n17_record_attack_round12_2026-12-29.md`.
 - V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
   errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
   long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur
