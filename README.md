@@ -245,6 +245,17 @@ Doston ke laptop par alag seed chalao, best result baanto.
   dusra 71 bhi nahi mila (errors=1). **70 abhi nahi mila, record
   nahi toota**; sabse chhota sahi 71 hi hai.
   Report: `results/n17_record_attack_round12_2026-12-29.md`.
+- Terahva round (2026-12-30, 1.5 ghanta, ~1.32 crore completed-cycle
+  exact evals): teesra basin hunt — pure random fresh restart
+  errors 121/64 par atka (drop), phir deletion-seed fresh basin:
+  sahi 71 se step 12 delete wala **fresh A errors=3** (depth-12,
+  E/H se 43/70 pair overlap — sach me alag basin) aur sahi 72 se
+  do step delete wala fresh B errors=5 (depth-13). Ab size-70
+  errors=3 **teen basin** me hai. Naya try: depth-14 layer region
+  (size 70 par pehli baar) — errors=3 se neeche nahi gaya, drop.
+  Dusra 71 nahi mila (errors=1). **70 abhi nahi mila, record nahi
+  toota**; sabse chhota sahi 71 hi hai.
+  Report: `results/n17_record_attack_round13_2026-12-30.md`.
 - V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
   errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
   long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur
@@ -273,6 +284,7 @@ layer_reheat2.c wahi, temp/perturbation/slice parameter ke saath (round 8)
 layer_reheat3.c shaped-fitness (errors + inversion gradient) reheat (round 8)
 beam_repair71.c size-71 beam repair, 4 coordinated badlav (round 8)
 diag8.py        exact errors + deletion diagnostic (round 8)
+layer_fresh70.c size-70 fresh random layer restart (round 13, drop hua)
 proof.py        alag se pakka proof check
 cli.py          chalane wale command
 test_machine.py unit tests
