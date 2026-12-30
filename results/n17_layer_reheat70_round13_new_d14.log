@@ -1,0 +1,6 @@
+[reheat] start D=14 exact_errors=3 size=70
+[reheat] cycle 0 done local_best=3 global_best=3 evals=91127
+[reheat] cycle 1 done local_best=3 global_best=3 evals=141718
+[reheat] cycle 2 done local_best=178 global_best=3 evals=155199
+[reheat] cycle 3 done local_best=3 global_best=3 evals=142861
+[reheat] cycle 4 done local_best=3 global_best=3 evals=152073

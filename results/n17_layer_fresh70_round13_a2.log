@@ -1,0 +1,13 @@
+[reheat] start D=12 exact_errors=31 size=70
+[reheat] cycle 0 D=12 new best exact_errors=30 t=0s evals=8
+[reheat] cycle 0 D=12 new best exact_errors=22 t=3s evals=1165
+[reheat] cycle 0 D=12 new best exact_errors=21 t=5s evals=2085
+[reheat] cycle 0 D=12 new best exact_errors=18 t=12s evals=4724
+[reheat] cycle 0 D=12 new best exact_errors=16 t=29s evals=12247
+[reheat] cycle 0 D=12 new best exact_errors=15 t=33s evals=13797
+[reheat] cycle 0 D=12 new best exact_errors=14 t=130s evals=79935
+[reheat] cycle 0 D=12 new best exact_errors=12 t=138s evals=86356
+[reheat] cycle 0 D=12 new best exact_errors=10 t=192s evals=117228
+[reheat] cycle 0 D=12 new best exact_errors=8 t=205s evals=127821
+[reheat] cycle 0 done local_best=8 global_best=8 evals=183233
+[reheat] cycle 1 done local_best=84 global_best=8 evals=201042
