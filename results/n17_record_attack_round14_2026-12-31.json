@@ -1,0 +1,107 @@
+{
+ "round": 14,
+ "date": "2026-12-31",
+ "target": "n=17 size=70 correct (world record; best known 71)",
+ "result": "70 not found; smallest correct 71; size-70 errors=3 in five basins (E,H,A,B,C)",
+ "seed_source": "own construction (no published network)",
+ "total_completed_cycle_evals": 18580946,
+ "tests": "17/17 OK",
+ "plain_simulation_verify": "all 9 incumbents match claimed errors",
+ "batches": [
+  {
+   "batch": 1,
+   "what": "fresh A errors=3 cold reheat d12 thi0.5/pert4",
+   "evals": 2478583,
+   "best_errors": 3,
+   "files": [
+    "results/n17_layer_fresh70_round14_a_d12.json",
+    "results/n17_layer_fresh70_round14_a.log"
+   ]
+  },
+  {
+   "batch": 2,
+   "what": "fresh B errors 5->3 cold reheat d13 thi0.5/pert4",
+   "evals": 2343691,
+   "best_errors": 3,
+   "files": [
+    "results/n17_layer_fresh70_round14_b_d13.json",
+    "results/n17_layer_fresh70_round14_b.log"
+   ]
+  },
+  {
+   "batch": 3,
+   "what": "D2 second-71 hunt d13 thi0.4/pert3",
+   "evals": 2231563,
+   "best_errors": 1,
+   "size": 71,
+   "files": [
+    "results/n17_layer_reheat71_round14_d2_d13.json",
+    "results/n17_layer_reheat71_round14_d2.log"
+   ]
+  },
+  {
+   "batch": 4,
+   "what": "fourth basin C deletion seed step11 errors12->3 d12 thi0.8/pert6",
+   "evals": 2372393,
+   "best_errors": 3,
+   "files": [
+    "results/n17_size70_del71step11_seed_round14_c.json",
+    "results/n17_layer_fresh70_round14_c_d12.json",
+    "results/n17_layer_fresh70_round14_c.log"
+   ]
+  },
+  {
+   "batch": 5,
+   "what": "NEW tabu repair on A errors=3, dropped",
+   "evals": 545441,
+   "best_errors": 3,
+   "files": [
+    "tabu_repair.c",
+    ".gitignore",
+    "results/n17_tabu70_round14_a.json",
+    "results/n17_tabu70_round14_a.log"
+   ]
+  },
+  {
+   "batch": 6,
+   "what": "depth-11 region try size70, dropped",
+   "evals": 3044927,
+   "best_errors": 3,
+   "files": [
+    "results/n17_layer70_round14_d11.json",
+    "results/n17_layer70_round14_d11.log"
+   ]
+  },
+  {
+   "batch": 7,
+   "what": "fresh B colder thi0.35/pert3",
+   "evals": 2728356,
+   "best_errors": 3,
+   "files": [
+    "results/n17_layer_fresh70_round14_b2_d13.json",
+    "results/n17_layer_fresh70_round14_b2.log"
+   ]
+  },
+  {
+   "batch": 8,
+   "what": "basin C cold thi0.5/pert4",
+   "evals": 2835992,
+   "best_errors": 3,
+   "files": [
+    "results/n17_layer_fresh70_round14_c2_d12.json",
+    "results/n17_layer_fresh70_round14_c2.log"
+   ]
+  },
+  {
+   "batch": 9,
+   "what": "round-14 report + README honest limits + tests",
+   "evals": 0,
+   "files": [
+    "README.md",
+    "results/n17_record_attack_round14_2026-12-31.md",
+    "results/n17_record_attack_round14_2026-12-31.json"
+   ]
+  }
+ ],
+ "honest_limits": "70 may not exist; 71 may be optimal; errors=3 wall now seen in five distinct basins (overlap 36-46/70)"
+}
