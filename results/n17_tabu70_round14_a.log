@@ -1,0 +1,10 @@
+[tabu] seed size=70 errors=3 budget=2100s
+[tabu] t=240 iter=1565 evals=62601 best=3 cur=6152
+[tabu] t=480 iter=2959 evals=118361 best=3 cur=6215
+[tabu] t=720 iter=4884 evals=195361 best=3 cur=10496
+[tabu] t=960 iter=6437 evals=257481 best=3 cur=6459
+[tabu] t=1200 iter=7948 evals=317921 best=3 cur=6667
+[tabu] t=1440 iter=9426 evals=377041 best=3 cur=6893
+[tabu] t=1680 iter=10827 evals=433081 best=3 cur=6404
+[tabu] t=1920 iter=12541 evals=501641 best=3 cur=5815
+[tabu] done best=3 evals=545441 iter=13636 restarts=3 seconds=2100.0
