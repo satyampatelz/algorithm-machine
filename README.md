@@ -256,6 +256,16 @@ Doston ke laptop par alag seed chalao, best result baanto.
   Dusra 71 nahi mila (errors=1). **70 abhi nahi mila, record nahi
   toota**; sabse chhota sahi 71 hi hai.
   Report: `results/n17_record_attack_round13_2026-12-30.md`.
+- Chaudahva round (2026-12-31, ~2 ghante, ~1.86 crore
+  completed-cycle exact evals, 9 batch): fresh B errors 5 → **3**
+  aur chautha naya basin C (sahi 71 se step 11 delete wala seed,
+  errors 12 → **3**) — ab size-70 errors=3 **paanch basin** me
+  hai (E, H, A, B, C; overlap 36-46/70 pair). Naya method tabu
+  repair (`tabu_repair.c`, compound 2-3 badlav wali tabu walk)
+  aur depth-11 region dono try hue, sudhaar nahi — drop. Dusra
+  71 nahi mila (errors=1). **70 abhi nahi mila, record nahi
+  toota**; sabse chhota sahi 71 hi hai.
+  Report: `results/n17_record_attack_round14_2026-12-31.md`.
 - V2 benchmark (seed 1): n=14 size51 errors=3 (V1: 2), n=17 size71
   errors=67 (V1: 70), n=17 size70 errors=107 (V1: 105), aur 5-minute
   long run me n=17 size70 errors=91. Matlab V2 ki machine tez aur
@@ -285,6 +295,7 @@ layer_reheat3.c shaped-fitness (errors + inversion gradient) reheat (round 8)
 beam_repair71.c size-71 beam repair, 4 coordinated badlav (round 8)
 diag8.py        exact errors + deletion diagnostic (round 8)
 layer_fresh70.c size-70 fresh random layer restart (round 13, drop hua)
+tabu_repair.c  list-space tabu walk, compound badlav (round 14, drop hua)
 proof.py        alag se pakka proof check
 cli.py          chalane wale command
 test_machine.py unit tests
