@@ -47,6 +47,24 @@ def all_pairs(n):
     return [(i, j) for i in range(n) for j in range(i + 1, n)]
 
 
+def is_valid_network(network, n):
+    """True when every comparator is a real pair of wires for size n."""
+    if n < 1:
+        return False
+    for comp in network:
+        try:
+            i, j = comp
+        except (TypeError, ValueError):
+            return False
+        if isinstance(i, bool) or isinstance(j, bool):
+            return False
+        if not (isinstance(i, int) and isinstance(j, int)):
+            return False
+        if not (0 <= i < j < n):
+            return False
+    return True
+
+
 def random_pair(rng, n):
     """A random comparator, biased toward nearby wires (those help most)."""
     if n < 2:

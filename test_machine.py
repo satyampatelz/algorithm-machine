@@ -9,7 +9,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from formula import (all_pairs, batcher_network, bubble_network,
                      deletion_errors,
                      crossover, delete_random, deletion_potential,
-                     from_1_based, greedy_delete_to, mirror_network,
+                     from_1_based, greedy_delete_to, is_valid_network,
+                     mirror_network,
                      mutate, prune_redundant, random_network, random_pair,
                      to_1_based)
 from search import load_seed_file, run_shrink_session
@@ -184,6 +185,20 @@ class TestV2Formula(unittest.TestCase):
         with self.assertRaises(ValueError):
             load_seed_file(path, 8)
 
+
+
+class TestIsValidNetwork(unittest.TestCase):
+    def test_accepts_real_networks(self):
+        self.assertTrue(is_valid_network(NET4, 4))
+        self.assertTrue(is_valid_network([], 1))
+
+    def test_rejects_bad_networks(self):
+        self.assertFalse(is_valid_network([(0, 4)], 4))
+        self.assertFalse(is_valid_network([(2, 1)], 4))
+        self.assertFalse(is_valid_network([(1, 1)], 4))
+        self.assertFalse(is_valid_network([("a", 2)], 4))
+        self.assertFalse(is_valid_network([(0, 1, 2)], 4))
+        self.assertFalse(is_valid_network(NET4, 0))
 
 
 class TestRandomOperators(unittest.TestCase):
