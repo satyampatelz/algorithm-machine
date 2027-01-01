@@ -31,6 +31,28 @@ def verify_network(network, n):
     return True, None, None
 
 
+def count_failing_inputs(network, n):
+    """How many of the 2**n binary inputs come out unsorted.
+
+    This counts failing inputs, unlike judge.error_count which counts
+    unsorted adjacent places across inputs. Zero here is the proof.
+    """
+    if n < 1:
+        raise ValueError(f"n must be at least 1, got {n}")
+    for i, j in network:
+        if i == j or not (0 <= i < n and 0 <= j < n):
+            raise ValueError(f"bad comparator {(i, j)} for n={n}")
+    failing = 0
+    for bits in itertools.product([0, 1], repeat=n):
+        values = list(bits)
+        for i, j in network:
+            if values[i] > values[j]:
+                values[i], values[j] = values[j], values[i]
+        if values != sorted(bits):
+            failing += 1
+    return failing
+
+
 def verify_file(path):
     """Verify a results/*.json file. Returns (passed, message)."""
     with open(path) as f:

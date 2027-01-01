@@ -16,7 +16,7 @@ from formula import (all_pairs, batcher_network, bubble_network,
                      to_1_based)
 from search import load_seed_file, run_shrink_session
 from judge import error_count, is_correct, score
-from proof import verify_network
+from proof import count_failing_inputs, verify_network
 
 # Known optimal n=4 network, 5 comparators (1-based: 1-2, 3-4, 1-3, 2-4, 2-3)
 NET4 = [(0, 1), (2, 3), (0, 2), (1, 3), (1, 2)]
@@ -123,6 +123,20 @@ class TestProof(unittest.TestCase):
                 passed, _, _ = verify_network(net, n)
                 self.assertTrue(passed)
                 self.assertEqual(error_count(net, n), 0)
+
+
+class TestCountFailingInputs(unittest.TestCase):
+    def test_known_counts(self):
+        self.assertEqual(count_failing_inputs(NET4, 4), 0)
+        self.assertEqual(count_failing_inputs([], 2), 1)
+        self.assertEqual(count_failing_inputs([], 3), 4)
+        self.assertGreater(count_failing_inputs(NET4[:-1], 4), 0)
+
+    def test_zero_failing_matches_proof_pass(self):
+        for n in (4, 8):
+            net = batcher_network(n)
+            self.assertEqual(count_failing_inputs(net, n), 0)
+            self.assertTrue(verify_network(net, n)[0])
 
 
 class TestConversion(unittest.TestCase):
