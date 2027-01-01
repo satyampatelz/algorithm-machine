@@ -6,7 +6,8 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from formula import (batcher_network, deletion_errors,
+from formula import (all_pairs, batcher_network, bubble_network,
+                     deletion_errors,
                      deletion_potential, from_1_based, greedy_delete_to,
                      mirror_network, prune_redundant, to_1_based)
 from search import load_seed_file, run_shrink_session
@@ -63,6 +64,28 @@ class TestBatcher(unittest.TestCase):
         pruned = prune_redundant(batcher_network(17), 17)
         self.assertEqual(error_count(pruned, 17), 0)
         self.assertLess(len(pruned), 85)
+
+
+class TestConstructors(unittest.TestCase):
+    def test_tiny_sizes(self):
+        self.assertEqual(all_pairs(1), [])
+        self.assertEqual(bubble_network(1), [])
+        self.assertEqual(batcher_network(1), [])
+        self.assertEqual(batcher_network(2), [(0, 1)])
+        self.assertEqual(all_pairs(3), [(0, 1), (0, 2), (1, 2)])
+
+    def test_bubble_network_sorts_small_n(self):
+        for n in range(2, 8):
+            with self.subTest(n=n):
+                net = bubble_network(n)
+                self.assertEqual(len(net), n * (n - 1) // 2)
+                self.assertEqual(error_count(net, n), 0)
+
+    def test_constructors_reject_zero_wires(self):
+        for fn in (all_pairs, bubble_network, batcher_network):
+            with self.subTest(fn=fn.__name__):
+                with self.assertRaises(ValueError):
+                    fn(0)
 
 
 class TestProof(unittest.TestCase):

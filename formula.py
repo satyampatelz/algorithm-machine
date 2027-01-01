@@ -42,6 +42,8 @@ def format_network(network):
 
 
 def all_pairs(n):
+    if n < 1:
+        raise ValueError(f"n must be at least 1, got {n}")
     return [(i, j) for i in range(n) for j in range(i + 1, n)]
 
 
@@ -67,6 +69,8 @@ def random_network(rng, n, size):
 
 def bubble_network(n):
     """The naive human formula: bubble sort as fixed comparators."""
+    if n < 1:
+        raise ValueError(f"n must be at least 1, got {n}")
     return [(i, i + 1) for end in range(n - 1, 0, -1) for i in range(end)]
 
 
@@ -77,6 +81,8 @@ def batcher_network(n):
     extra dummy wires are dropped. Sizes: n=8 -> 19, n=14 -> 53,
     n=17 -> 85.
     """
+    if n < 1:
+        raise ValueError(f"n must be at least 1, got {n}")
     p = 1
     while p < n:
         p *= 2
