@@ -266,5 +266,25 @@ class TestShrinkSession(unittest.TestCase):
             self.assertTrue(os.path.exists(summary["correct_file"]))
 
 
+class TestCliVerify(unittest.TestCase):
+    def test_missing_file_is_clean_error_not_traceback(self):
+        import cli
+        from types import SimpleNamespace
+        code = cli.cmd_verify(SimpleNamespace(file="no_such_file_xyz.json"))
+        self.assertEqual(code, 2)
+
+    def test_valid_file_verifies(self):
+        import cli
+        import json
+        import tempfile
+        from types import SimpleNamespace
+        data = {"n": 4, "network_1_based": to_1_based(NET4)}
+        with tempfile.NamedTemporaryFile(
+                "w", suffix=".json", delete=False) as f:
+            json.dump(data, f)
+            path = f.name
+        self.assertEqual(cli.cmd_verify(SimpleNamespace(file=path)), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

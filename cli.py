@@ -65,7 +65,11 @@ def cmd_shrink(args):
 
 
 def cmd_verify(args):
-    passed, msg = verify_file(args.file)
+    try:
+        passed, msg = verify_file(args.file)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"verify: cannot check {args.file}: {exc}")
+        return 2
     print(msg)
     return 0 if passed else 1
 
