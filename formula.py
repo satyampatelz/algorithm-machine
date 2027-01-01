@@ -49,16 +49,12 @@ def all_pairs(n):
 
 def random_pair(rng, n):
     """A random comparator, biased toward nearby wires (those help most)."""
+    if n < 2:
+        raise ValueError(f"need at least 2 wires for a comparator, got {n}")
     if rng.random() < 0.55:
-        i = rng.randrange(n)
-        d = 1 + rng.randrange(4)
-        j = i + d
-        if j >= n:
-            j = i - 1
-            i = j - d
-            if i < 0:
-                i = 0
-        return (i, j)
+        d = 1 + rng.randrange(min(4, n - 1))
+        i = rng.randrange(n - d)
+        return (i, i + d)
     i, j = rng.sample(range(n), 2)
     return (i, j) if i < j else (j, i)
 

@@ -8,8 +8,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from formula import (all_pairs, batcher_network, bubble_network,
                      deletion_errors,
-                     deletion_potential, from_1_based, greedy_delete_to,
-                     mirror_network, prune_redundant, to_1_based)
+                     crossover, delete_random, deletion_potential,
+                     from_1_based, greedy_delete_to, mirror_network,
+                     mutate, prune_redundant, random_network, random_pair,
+                     to_1_based)
 from search import load_seed_file, run_shrink_session
 from judge import error_count, is_correct, score
 from proof import verify_network
@@ -182,6 +184,33 @@ class TestV2Formula(unittest.TestCase):
         with self.assertRaises(ValueError):
             load_seed_file(path, 8)
 
+
+
+class TestRandomOperators(unittest.TestCase):
+    def test_random_pair_always_valid(self):
+        import random
+        for n in range(2, 18):
+            rng = random.Random(1000 + n)
+            for _ in range(300):
+                i, j = random_pair(rng, n)
+                self.assertTrue(0 <= i < j < n, (n, i, j))
+
+    def test_random_pair_rejects_one_wire(self):
+        import random
+        with self.assertRaises(ValueError):
+            random_pair(random.Random(1), 1)
+
+    def test_mutate_crossover_delete_keep_shape(self):
+        import random
+        rng = random.Random(7)
+        net = random_network(rng, 8, 19)
+        for _ in range(100):
+            child = mutate(rng, net, 8)
+            self.assertEqual(len(child), len(net))
+            self.assertTrue(all(0 <= i < j < 8 for i, j in child))
+        self.assertEqual(len(crossover(rng, net, net)), len(net))
+        self.assertEqual(len(delete_random(rng, net, 5)), len(net) - 5)
+        self.assertEqual(delete_random(rng, net, 999), [])
 
 
 class TestShrinkSession(unittest.TestCase):
