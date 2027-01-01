@@ -77,6 +77,18 @@ class TestProof(unittest.TestCase):
         self.assertFalse(passed)
         self.assertNotEqual(bad_out, sorted(bad_in))
 
+    def test_proof_empty_network_reports_exact_failure(self):
+        passed, bad_in, bad_out = verify_network([], 2)
+        self.assertFalse(passed)
+        self.assertEqual(bad_in, [1, 0])
+        self.assertEqual(bad_out, [1, 0])
+
+    def test_proof_rejects_bad_inputs(self):
+        with self.assertRaises(ValueError):
+            verify_network([], 0)
+        with self.assertRaises(ValueError):
+            verify_network([(0, 9)], 4)
+
     def test_proof_agrees_with_judge_on_batcher(self):
         for n in (8, 14):
             with self.subTest(n=n):

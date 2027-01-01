@@ -16,6 +16,11 @@ def verify_network(network, n):
     network is 0-based [(i, j), ...]. failing_* are lists of 0/1,
     or None when the network passes.
     """
+    if n < 1:
+        raise ValueError(f"n must be at least 1, got {n}")
+    for i, j in network:
+        if i == j or not (0 <= i < n and 0 <= j < n):
+            raise ValueError(f"bad comparator {(i, j)} for n={n}")
     for bits in itertools.product([0, 1], repeat=n):
         values = list(bits)
         for i, j in network:
