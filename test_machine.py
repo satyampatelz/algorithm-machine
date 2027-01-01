@@ -28,6 +28,20 @@ class TestJudge(unittest.TestCase):
     def test_empty_network_has_errors(self):
         self.assertGreater(error_count([], 4), 0)
 
+    def test_judge_rejects_bad_inputs(self):
+        with self.assertRaises(ValueError):
+            error_count([], 0)
+        with self.assertRaises(ValueError):
+            error_count([(0, 4)], 4)
+        with self.assertRaises(ValueError):
+            error_count([(1, 1)], 4)
+        with self.assertRaises(ValueError):
+            error_count([(-1, 2)], 4)
+
+    def test_single_wire_network_is_correct(self):
+        self.assertEqual(error_count([], 1), 0)
+        self.assertTrue(is_correct([], 1))
+
     def test_score_prefers_correct_then_small(self):
         self.assertEqual(score(NET4, 4), 5)
         self.assertGreater(score(NET4[:-1], 4), score(NET4, 4))

@@ -31,6 +31,8 @@ def initial_masks(n):
     Wire 0 is the most significant bit, so sorted output reads
     0,0,...,0,1,1,...,1 from wire 0 to wire n-1.
     """
+    if n < 1:
+        raise ValueError(f"n must be at least 1, got {n}")
     masks = []
     for wire in range(n):
         mask = 0
@@ -44,8 +46,12 @@ def initial_masks(n):
 
 def error_count(network, n):
     """Exact number of unsorted output places over all binary inputs."""
+    if n < 1:
+        raise ValueError(f"n must be at least 1, got {n}")
     masks = list(initial_masks(n))
     for i, j in network:
+        if i == j or not (0 <= i < n and 0 <= j < n):
+            raise ValueError(f"bad comparator {(i, j)} for n={n}")
         a, b = masks[i], masks[j]
         masks[i] = a & b  # smaller value goes to wire i
         masks[j] = a | b  # larger value goes to wire j
