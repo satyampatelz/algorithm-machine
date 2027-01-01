@@ -11,11 +11,29 @@ from judge import error_count
 
 
 def to_1_based(network):
-    return [[i + 1, j + 1] for i, j in network]
+    out = []
+    for i, j in network:
+        if not (0 <= i < j):
+            raise ValueError(f"bad 0-based comparator {(i, j)}")
+        out.append([i + 1, j + 1])
+    return out
 
 
-def from_1_based(pairs):
-    return [(int(i) - 1, int(j) - 1) for i, j in pairs]
+def from_1_based(pairs, n=None):
+    """Convert 1-based pairs to 0-based, rejecting impossible wires.
+
+    Pass n to also reject comparators past the last wire, so a saved
+    file for the wrong problem size fails loudly instead of silently.
+    """
+    out = []
+    for i, j in pairs:
+        i, j = int(i), int(j)
+        if not (1 <= i < j):
+            raise ValueError(f"bad 1-based comparator {(i, j)}")
+        if n is not None and j > n:
+            raise ValueError(f"comparator {(i, j)} past last wire n={n}")
+        out.append((i - 1, j - 1))
+    return out
 
 
 def format_network(network):

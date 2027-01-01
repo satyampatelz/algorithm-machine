@@ -105,6 +105,23 @@ class TestConversion(unittest.TestCase):
         self.assertEqual(from_1_based(to_1_based(NET4)), NET4)
 
 
+class TestConversionValidation(unittest.TestCase):
+    def test_from_1_based_rejects_bad_pairs(self):
+        for bad in ([[0, 2]], [[2, 2]], [[3, 1]]):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    from_1_based(bad)
+
+    def test_from_1_based_checks_wire_count_when_given(self):
+        self.assertEqual(from_1_based([[1, 4]], n=4), [(0, 3)])
+        with self.assertRaises(ValueError):
+            from_1_based([[1, 5]], n=4)
+
+    def test_to_1_based_rejects_bad_pairs(self):
+        with self.assertRaises(ValueError):
+            to_1_based([(2, 2)])
+
+
 class TestV2Formula(unittest.TestCase):
     def test_mirror_of_correct_is_correct(self):
         for n in (4, 8, 14):
