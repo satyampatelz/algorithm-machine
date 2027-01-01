@@ -82,13 +82,13 @@ chala sakte ho):
 
 ```bash
 python3 cli.py search --n 17 --size 70 --seconds 3600 --seed 1
+```
 
 Shrink par lambi khoj (sahi formula ko chhota karte jao, round-round
 best correct se aage; smallest correct network save hota hai):
 
 ```bash
 python3 cli.py shrink --n 17 --seconds 2160 --round-seconds 240 --seed 7
-```
 ```
 
 Pichhle best result se aage badho (resume) — lambi khoj ke liye:
@@ -301,3 +301,20 @@ cli.py          chalane wale command
 test_machine.py unit tests
 results/        khoje hue formula (JSON)
 ```
+
+## Core helpers (formula.py / proof.py)
+
+- `is_valid_network(network, n)` — every comparator is a real wire
+  pair `0 <= i < j < n`. Judge and proof now reject bad comparators
+  with a clear error instead of silently miscounting.
+- `network_depth(network, n)` — parallel layers: rounds needed when
+  comparators on different wires run at the same time. Example:
+  Batcher n=8 has size 19 and depth 6.
+- `count_failing_inputs(network, n)` — how many of the `2**n` binary
+  inputs come out unsorted. This is different from the judge's error
+  count, which counts unsorted adjacent places across inputs.
+- `from_1_based(pairs, n=...)` — converting a saved 1-based file
+  checks the wire numbers, and with `n` given also rejects a file
+  saved for the wrong problem size.
+- `python3 cli.py verify <file>` prints a clean error and exits 2
+  when the file is missing or corrupt, instead of a traceback.
