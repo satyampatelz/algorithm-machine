@@ -171,6 +171,24 @@ def delete_random(rng, network, count):
     return net
 
 
+def network_depth(network, n):
+    """Parallel depth: layers needed if disjoint comparators run together.
+
+    Size is the total comparator count; depth is how many rounds it
+    takes when comparators on different wires happen at the same time.
+    Greedy earliest-layer placement, which is exact for a fixed order.
+    """
+    if not is_valid_network(network, n):
+        raise ValueError(f"not a valid network for n={n}")
+    last_layer = [0] * n
+    depth = 0
+    for i, j in network:
+        layer = max(last_layer[i], last_layer[j]) + 1
+        last_layer[i] = last_layer[j] = layer
+        depth = max(depth, layer)
+    return depth
+
+
 def mirror_network(network, n):
     """Mirror image: same order, wire i -> n-1-i (comparator dual).
 

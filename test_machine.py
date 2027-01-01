@@ -11,7 +11,8 @@ from formula import (all_pairs, batcher_network, bubble_network,
                      crossover, delete_random, deletion_potential,
                      from_1_based, greedy_delete_to, is_valid_network,
                      mirror_network,
-                     mutate, prune_redundant, random_network, random_pair,
+                     mutate, network_depth, prune_redundant,
+                     random_network, random_pair,
                      to_1_based)
 from search import load_seed_file, run_shrink_session
 from judge import error_count, is_correct, score
@@ -185,6 +186,18 @@ class TestV2Formula(unittest.TestCase):
         with self.assertRaises(ValueError):
             load_seed_file(path, 8)
 
+
+
+class TestNetworkDepth(unittest.TestCase):
+    def test_known_depths(self):
+        self.assertEqual(network_depth([], 4), 0)
+        self.assertEqual(network_depth(NET4, 4), 3)
+        self.assertEqual(network_depth(batcher_network(8), 8), 6)
+        self.assertEqual(network_depth(bubble_network(4), 4), 5)
+
+    def test_depth_rejects_invalid_network(self):
+        with self.assertRaises(ValueError):
+            network_depth([(0, 9)], 4)
 
 
 class TestIsValidNetwork(unittest.TestCase):
